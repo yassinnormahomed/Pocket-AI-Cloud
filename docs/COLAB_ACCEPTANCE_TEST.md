@@ -61,10 +61,11 @@ Teste adicional do utilizador a 23 de Dezembro de 2026, trocando apenas
 - Pergunta de desempenho (contas + instruções): acertou duas vezes o
   cálculo completo — 595 MT, desconto 89,25 MT, a pagar 505,75 MT,
   troco **494,25 MT** — em exactamente 4 frases terminadas com FIM.
-- Benchmarks PASS/PASS no mesmo Xeon de 2 vCPUs: curto 21,3 s
-  (0,5B: 14,0 s), médio 63,5 s (0,5B: 30,2 s). Ou seja, cerca de
-  1,5–2,1× mais lento que o 0,5B neste runtime, com qualidade
-  claramente superior.
+- Benchmarks PASS/PASS no mesmo Xeon de 2 vCPUs: curto 62 tokens em
+  21,3 s e médio 185 tokens em 63,5 s — **2,9 tokens/s** consistentes
+  nos dois cenários (0,5B: 14,0 s e 30,2 s nos mesmos cenários). No
+  chat, as respostas longas correram a ~2,4–2,5 tokens/s. Qualidade
+  claramente superior em troca da velocidade.
 - As contagens de tokens continuam ausentes nesta exportação porque a
   sessão tinha clonado o código antes da correcção da redacção;
   sessões novas já as incluem.
