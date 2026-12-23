@@ -8,9 +8,9 @@ expostos, túneis, SSH ou mecanismos para contornar limites).
 
 ## Estado
 
-**Experimental — Fase 1 de 11.** Estrutura do projecto e bootstrap do
-notebook funcionais; diagnóstico, selecção de modelos, inferência e chat
-chegam nas fases seguintes. Estado detalhado e evidências em
+**Experimental — Fase 2 de 11.** Estrutura, bootstrap do notebook e
+diagnóstico do runtime (CPU/RAM/disco/GPU) funcionais; selecção de
+modelos, inferência e chat chegam nas fases seguintes. Estado detalhado e evidências em
 [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md).
 
 ## Abrir no Colab (branch de trabalho)

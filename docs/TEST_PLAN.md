@@ -7,6 +7,7 @@ Testes locais nunca substituem o teste real no Colab (plano, §13.1).
 
 | Teste | Comando | Estado |
 |---|---|---|
+| Unitários de diagnóstico (mocks: sem GPU, com GPU, falha de nvidia-smi, RAM parcial, disco baixo) | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |
 | Unitários de pacote/configuração | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |
 | Notebook `.ipynb` válido (JSON + células Python compilam) | script de validação na Fase 1 | ver IMPLEMENTATION_STATUS |
 | Bootstrap a partir do GitHub (clone público + importação) | simulação local em pasta temporária | ver IMPLEMENTATION_STATUS |

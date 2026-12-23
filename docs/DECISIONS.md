@@ -40,3 +40,18 @@ limitações, data e fase.
 - **Razão:** custo zero, corre em qualquer Python ≥3.10, incluindo Colab.
 - **Limitações:** menos conveniências que pytest; reavaliar se a suite crescer.
 - **Data/fase:** 2026-12-23, Fase 1.
+
+## D4 — Diagnóstico só com biblioteca padrão, `psutil` opcional
+
+- **Problema:** detectar CPU/RAM/disco/GPU sem instalar dependências no
+  arranque nem falhar quando faltam ferramentas (plano, §4.2/§4.4).
+- **Decisão:** `/proc/meminfo` + `/proc/cpuinfo` + `shutil.disk_usage` +
+  `nvidia-smi` (subprocesso com lista de argumentos, `shell=False`);
+  `psutil` só complementa se já estiver instalado. Valor não detectado é
+  `None` com estado normalizado, nunca zero.
+- **Alternativas:** depender de `psutil`; usar `torch.cuda` para GPU.
+- **Razão:** custo zero, sem instalação, funciona com e sem GPU; presença
+  de `nvidia-smi` não é tratada como prova de uso da GPU pelo backend.
+- **Limitações:** `/proc` é Linux (o Colab é Linux); fora dele, RAM pode
+  ficar indisponível sem `psutil`. Só GPU NVIDIA é detectada.
+- **Data/fase:** 2026-12-23, Fase 2.

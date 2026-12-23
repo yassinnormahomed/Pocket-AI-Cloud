@@ -20,7 +20,7 @@ O Colab fornece a máquina temporária e a interface do notebook. O projecto
 fornece o código, a organização e a experiência dentro do notebook. Não há
 servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
 
-## Estrutura actual (Fase 1)
+## Estrutura actual (Fase 2)
 
 ```text
 /
@@ -34,10 +34,16 @@ servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
 ├── src/
 │   └── pocket_ai_cloud/
 │       ├── __init__.py           # versão do pacote
-│       └── config.py             # valores por defeito validados, sem segredos
+│       ├── config.py             # valores por defeito validados, sem segredos
+│       └── diagnostics/          # Fase 2: só leitura, estados normalizados
+│           ├── __init__.py
+│           ├── runtime.py        # collect_runtime_diagnostics()
+│           ├── memory.py         # RAM (/proc/meminfo) e disco (shutil)
+│           └── gpu.py            # GPU NVIDIA via nvidia-smi
 ├── tests/
 │   └── unit/
-│       └── test_config.py
+│       ├── test_config.py
+│       └── test_diagnostics.py
 └── docs/
     ├── ARCHITECTURE.md
     ├── DECISIONS.md
@@ -45,7 +51,7 @@ servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
     └── IMPLEMENTATION_STATUS.md
 ```
 
-Módulos futuros (`diagnostics/`, `models/`, `backends/`, `chat/`,
+Módulos futuros (`models/`, `backends/`, `chat/`,
 `benchmarks/`, `storage/`, `ui/`, `utils/`) só nascem na fase em que tiverem
 responsabilidade real — sem pastas vazias nem camadas por antecipação
 (plano, §3.2). As responsabilidades previstas de cada um estão na tabela da
