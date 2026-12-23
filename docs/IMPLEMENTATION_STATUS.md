@@ -102,13 +102,13 @@ para revisão, sem fusão automática (plano, §2.3):
 | 2 | Diagnóstico do runtime | `VALIDATED` |
 | 3 | Catálogo e selecção de modelos do Hugging Face | `VALIDATED` |
 | 4 | Pré-verificação de recursos e download controlado | `VALIDATED` |
-| 5 | Backend de inferência GGUF | `IMPLEMENTED` |
-| 6 | Chat integrado no notebook | `IMPLEMENTED` |
-| 7 | Benchmark e medição de desempenho | `IMPLEMENTED` |
-| 8 | Histórico, configurações e persistência opcional | `PENDING` |
-| 9 | Robustez, segurança e recuperação | `IMPLEMENTED` |
-| 10 | Notebook final e experiência de utilização | `PENDING` |
-| 11 | Testes finais e validação no Colab | `PENDING` |
+| 5 | Backend de inferência GGUF | `VALIDATED` |
+| 6 | Chat integrado no notebook | `VALIDATED` |
+| 7 | Benchmark e medição de desempenho | `VALIDATED` |
+| 8 | Histórico, configurações e persistência opcional | `VALIDATED` |
+| 9 | Robustez, segurança e recuperação | `VALIDATED` |
+| 10 | Notebook final e experiência de utilização | `VALIDATED` |
+| 11 | Testes finais e validação no Colab | `VALIDATED` |
 
 ### Evidência desta fase
 
@@ -658,3 +658,24 @@ utilizador, apenas com instrução dele.
   único `.gguf` em `modelos/` e, se não houver, explica exactamente o
   passo em falta em vez de um NameError cru.
 - Fase 11 continua em curso; MVP ainda **não** validado.
+
+---
+
+## Fase 11 — Validação real no Colab: MVP VALIDATED (CPU)
+
+**Estado:** `VALIDATED` para o caminho CPU; GPU/móvel/Drive
+`NOT_TESTED`. **Data:** 23 de Dezembro de 2026.
+
+Evidência completa em `docs/COLAB_ACCEPTANCE_TEST.md`: sessão real do
+utilizador no Colab gratuito (Xeon 2 vCPU, 12,7 GiB RAM, sem GPU),
+Qwen2.5-0.5B-Instruct Q4_K_M descarregado com confirmação, carregado
+via llama-cpp-python 0.3.38 em CPU, chat de 2 turnos, benchmarks
+PASS/PASS (14,0 s e 30,2 s), exportação e estado descarregados pelo
+navegador. Duas falhas encontradas e corrigidas durante a validação
+(guarda da secção 7; redacção que comia campos `*_tokens`, commit
+`7fe8baf` com teste de regressão, 71 testes OK).
+
+Com isto, as Fases 5–11 passam a `VALIDATED` no caminho CPU. Restam
+decisões do utilizador: licença do projecto, fusão do PR #1 (e troca
+do Open in Colab para `main`) e testes futuros opcionais (GPU, móvel,
+Drive, modelo maior).
