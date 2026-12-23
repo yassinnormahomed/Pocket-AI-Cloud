@@ -99,7 +99,7 @@ para revisão, sem fusão automática (plano, §2.3):
 |---|---|---|
 | 0 | Inspecção do repositório e preparação | `VALIDATED` |
 | 1 | Estrutura do projecto | `VALIDATED` |
-| 2 | Diagnóstico do runtime | `PENDING` |
+| 2 | Diagnóstico do runtime | `VALIDATED` |
 | 3 | Catálogo e selecção de modelos do Hugging Face | `PENDING` |
 | 4 | Pré-verificação de recursos e download controlado | `PENDING` |
 | 5 | Backend de inferência GGUF | `PENDING` |
@@ -197,4 +197,60 @@ responsabilidades distintas.
 - Link "Open in Colab" aponta para o branch de trabalho até à fusão do PR.
 
 **Próximo passo:** Fase 2 (diagnóstico do runtime) apenas com instrução
+do utilizador.
+
+---
+
+## Fase 2 — Diagnóstico do runtime
+
+**Estado:** `VALIDATED`
+**Data:** 23 de Dezembro de 2026
+
+### Implementado
+
+Pacote `src/pocket_ai_cloud/diagnostics/` (decisão D4), só leitura —
+não instala, não descarrega, não monta Drive, não altera o runtime
+(plano, §4.4):
+
+- `runtime.py` — `collect_runtime_diagnostics()` devolve objecto
+  estruturado: ambiente Colab ou não, SO, Python, arquitectura, modelo de
+  CPU, processadores lógicos, RAM, disco, GPU, bibliotecas presentes
+  (`psutil`, `huggingface_hub`, `llama_cpp`), estados normalizados e
+  avisos. `format_diagnostics()` produz o resumo em português do notebook.
+- `memory.py` — RAM via `/proc/meminfo` (fallback `psutil` se instalado),
+  disco via `shutil.disk_usage`; não detectado é `None`, nunca zero;
+  disco livre < 2 GiB gera `DISK_SPACE_LOW`.
+- `gpu.py` — GPU NVIDIA via `nvidia-smi` (argumentos em lista,
+  `shell=False`): nome, VRAM total/livre, driver. Estados
+  `GPU_DETECTED` / `GPU_NOT_AVAILABLE` / `GPU_INFORMATION_UNAVAILABLE`.
+  Presença de `nvidia-smi` não é prova de uso da GPU pelo backend (§7.5).
+- Notebook: nova secção 3 "Diagnóstico do runtime" com célula
+  "Verificar ambiente".
+- README, ARCHITECTURE, DECISIONS (D4) e TEST_PLAN actualizados.
+
+### Evidência
+
+- `python3 -m unittest discover -s tests/unit -v` → **15 testes, OK**
+  (11 novos): runtime CPU sem GPU nunca falha, GPU detectada por parsing,
+  falha/ausência de `nvidia-smi`, RAM parcial e vazia, disco baixo,
+  estados `RUNTIME_NOT_COLAB` / `RAM_INFORMATION_UNAVAILABLE` /
+  `DISK_SPACE_LOW` / `DIAGNOSTICS_PARTIAL`.
+- Execução real no ambiente local de desenvolvimento (não é Colab):
+  Linux x86_64, Python 3.12.3, CPU detectado, RAM e disco lidos,
+  `GPU_NOT_AVAILABLE` sem erro.
+- Notebook válido: 7 células, código compila, sem outputs.
+- Commit agrupado `f5f7f54` (10 ficheiros) no branch
+  `feat/pocket-ai-cloud-mvp`, PR #1 actualizado, sem fusão.
+
+Critério de aceitação da Fase 2 cumprido: o diagnóstico apresenta a
+informação real disponível, sinaliza dados desconhecidos e nunca falha
+apenas porque não existe GPU.
+
+### Não testado / riscos que permanecem
+
+- Diagnóstico num Colab real (com e sem GPU): `NOT_TESTED` (Fase 11).
+- Só GPU NVIDIA é detectada; TPU fora do âmbito do MVP.
+- Licença do projecto: continua por decidir pelo utilizador.
+
+**Próximo passo:** Fase 3 (catálogo Hugging Face) apenas com instrução
 do utilizador.
