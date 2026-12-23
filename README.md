@@ -8,11 +8,14 @@ expostos, túneis, SSH ou mecanismos para contornar limites).
 
 ## Estado
 
-**Experimental — Fase 9 de 11.** Estrutura, bootstrap, diagnóstico,
-catálogo GGUF, pré-verificação, download controlado e backend
-llama.cpp (CPU provado localmente; Colab real por validar na Fase 11)
-funcionais, com chat, benchmark, exportação e recuperação de estado;
-notebook final e validação no Colab chegam nas fases seguintes. Estado detalhado e evidências em
+**Experimental — Fase 10 de 11, validação no Colab pendente.** O
+notebook final de 12 secções cobre diagnóstico, escolha de modelo
+GGUF, pré-verificação, download controlado, backend llama.cpp, chat,
+benchmark, exportação e recuperação de estado. Tudo foi provado
+localmente em CPU (70 testes unitários e execuções reais com um modelo
+pequeno); **ainda não foi executado num Google Colab real** — é a
+Fase 11, e só depois dela o MVP será declarado validado. Estado
+detalhado e evidências em
 [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md).
 
 ## Abrir no Colab (branch de trabalho)
@@ -34,6 +37,8 @@ podem desaparecer quando ela termina.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — arquitectura e responsabilidades.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — decisões técnicas registadas.
 - [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) — plano de testes.
+- [`docs/SECURITY.md`](docs/SECURITY.md) — auditoria de segurança.
+- [`CHANGELOG.md`](CHANGELOG.md) — registo de alterações.
 
 ## Desenvolvimento local
 
