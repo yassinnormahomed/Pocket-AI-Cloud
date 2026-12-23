@@ -102,7 +102,7 @@ para revisão, sem fusão automática (plano, §2.3):
 | 2 | Diagnóstico do runtime | `VALIDATED` |
 | 3 | Catálogo e selecção de modelos do Hugging Face | `VALIDATED` |
 | 4 | Pré-verificação de recursos e download controlado | `VALIDATED` |
-| 5 | Backend de inferência GGUF | `PENDING` |
+| 5 | Backend de inferência GGUF | `IMPLEMENTED` |
 | 6 | Chat integrado no notebook | `PENDING` |
 | 7 | Benchmark e medição de desempenho | `PENDING` |
 | 8 | Histórico, configurações e persistência opcional | `PENDING` |
@@ -368,3 +368,59 @@ validado, com mensagens úteis quando os recursos não chegam.
 
 **Próximo passo:** Fase 5 (backend de inferência GGUF) apenas com
 instrução do utilizador.
+
+---
+
+## Fase 5 — Backend de inferência GGUF
+
+**Estado:** `IMPLEMENTED` — prova CPU local feita; validação num Colab
+real pendente (critério da fase exige Colab real, plano §7), por isso
+**não** está `VALIDATED`.
+**Data:** 23 de Dezembro de 2026
+
+### Implementado
+
+Pacote `src/pocket_ai_cloud/backends/` (decisão D7):
+
+- `base.py` — contrato pequeno (`check_availability`, `load_model`,
+  `generate_text`, `generate_chat`, `unload_model`, `is_loaded`,
+  `get_runtime_info`), estados `EMPTY/LOADING/READY/FAILED`, erros
+  accionáveis, `GenerationResult` com tokens e tempo.
+- `llama_cpp.py` — `LlamaCppBackend` sobre llama-cpp-python:
+  valida existência e magic bytes `GGUF` antes de carregar, um modelo
+  de cada vez (recarga descarrega o anterior), descarga liberta
+  referências, dispositivo reportado só como confirmado (`cpu`/`gpu`).
+  Instalação sob demanda com versão fixada `0.3.38` e wheel CPU
+  pré-compilada do índice oficial; variante CUDA preparada, `NOT_TESTED`,
+  com fallback para CPU em caso de falha.
+- Notebook: secção 7 instala o motor, carrega `caminho_modelo` e faz
+  uma geração de teste com tokens/tempo/dispositivo.
+
+### Evidência
+
+- Prova de viabilidade: compilar do PyPI demorou >4 min sem terminar
+  (interrompido); wheel CPU oficial instalou em ~28 s num venv local.
+- `python3 -m unittest discover -s tests/unit -v` → **49 testes, OK**
+  (6 novos com mocks): carga/geração/chat/descarga, gerar sem modelo,
+  ficheiro em falta, GGUF inválido, falha de carga accionável, recarga,
+  comando de instalação fixado sem shell.
+- **Geração real local (CPU, não é Colab):** `stories15M-q4_0.gguf`
+  (19 MB, descarregado e verificado na Fase 4) carregado pelo backend
+  em estado `READY`, dispositivo `cpu`; prompt "Once upon a time, there
+  was a little cat" gerou 40 tokens coerentes em ~0,05 s.
+  Aviso registado: contexto 512 acima do treino do modelo (128) gera
+  aviso do llama.cpp — contexto deve respeitar o modelo.
+- Notebook válido: 15 células, código compila, sem outputs.
+- Commit agrupado `d05711a` (9 ficheiros), PR #1 actualizado, sem fusão.
+
+### Não testado / riscos que permanecem
+
+- **Colab real CPU: `NOT_TESTED`. Colab real GPU: `NOT_TESTED`** —
+  nenhum runtime GPU foi usado; uso efectivo de GPU não está provado
+  (plano, §7.5). Fecha na Fase 11.
+- Modelo de chat real (ex.: Qwen 0.5B Q4_K_M, 491 MB) ainda não
+  carregado; só modelo pequeno de completamento.
+- Licença do próprio projecto: continua por decidir pelo utilizador.
+
+**Próximo passo:** Fase 6 (chat no notebook) apenas com instrução do
+utilizador.
