@@ -20,6 +20,11 @@ class ChatTurn:
         return self.result.text
 
 
+def estimate_tokens(text: str) -> int:
+    """Estimativa declarada (~4 caracteres/token); não é o tokenizer real."""
+    return max(1, len(text) // 4)
+
+
 class ChatEngine:
     def __init__(
         self,
@@ -31,6 +36,27 @@ class ChatEngine:
         self.config = config or PocketAIConfig()
         self.conversation = conversation or Conversation()
         self.last_turn: Optional[ChatTurn] = None
+        self.trimmed_messages = 0
+
+    def _fit_context(self) -> None:
+        """A6: corta os turnos mais antigos antes de exceder o contexto.
+
+        Orçamento = contexto - reserva para a resposta - margem. A
+        contagem é uma estimativa declarada; o corte é registado em
+        `trimmed_messages` e nunca apaga a mensagem de sistema nem a
+        pergunta actual.
+        """
+        budget = max(
+            256,
+            self.config.context_size - self.config.max_output_tokens - 128,
+        )
+        messages = self.conversation.to_messages()
+        total = sum(estimate_tokens(m["content"]) + 4 for m in messages)
+        while total > budget and len(self.conversation) > 1:
+            oldest = self.conversation.messages[0]
+            total -= estimate_tokens(oldest["content"]) + 4
+            self.conversation.drop_oldest()
+            self.trimmed_messages += 1
 
     def send(self, text: str) -> ChatTurn:
         text = (text or "").strip()
@@ -42,6 +68,7 @@ class ChatEngine:
                 "antes de conversar."
             )
         self.conversation.add_user(text)
+        self._fit_context()
         try:
             result = self.backend.generate_chat(
                 self.conversation.to_messages(), self.config

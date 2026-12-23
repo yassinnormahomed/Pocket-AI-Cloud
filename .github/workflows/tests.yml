@@ -1,0 +1,26 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests (sem modelos nem llama-cpp)
+        run: python -m unittest discover -s tests/unit -v
+      - name: Validar notebook
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          nb = json.loads(pathlib.Path("notebooks/pocket_ai_cloud.ipynb").read_text())
+          for cell in nb["cells"]:
+              if cell["cell_type"] == "code":
+                  assert cell["outputs"] == []
+                  compile("".join(cell["source"]), "cell", "exec")
+          print("notebook OK", len(nb["cells"]))
+          PY

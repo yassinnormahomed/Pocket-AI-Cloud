@@ -101,9 +101,9 @@ def preflight(
             "Pesos cabem na VRAM livre, mas o offload depende do backend; "
             "compatibilidade incerta até testar."
         )
-    elif ram is not None and estimated > ram * 1.5 and (vram is None or size > vram):
+    elif ram is not None and estimated > ram and (vram is None or size > vram):
         status = NOT_RECOMMENDED
-        reasons.append("Estimativa de memória muito acima da RAM disponível.")
+        reasons.append("Estimativa de memória acima da RAM disponível.")
     else:
         if status != NOT_RECOMMENDED:
             status = UNCERTAIN

@@ -22,6 +22,10 @@ class Conversation:
     def add_assistant(self, content: str) -> None:
         self._messages.append({"role": "assistant", "content": content})
 
+    def drop_oldest(self) -> None:
+        if self._messages:
+            self._messages.pop(0)
+
     def pop_last(self) -> None:
         if self._messages:
             self._messages.pop()

@@ -1,6 +1,6 @@
 # Changelog
 
-## Não lançado — MVP (branch `feat/pocket-ai-cloud-mvp`)
+## MVP (fundido no `main`, PR #1)
 
 Implementado por fases a 23 de Dezembro de 2026, seguindo
 `Pocket_AI_Cloud_Plano_Implementacao_Muse.md`. Estado e evidências por
@@ -18,3 +18,12 @@ fase em `docs/IMPLEMENTATION_STATUS.md`.
 - Fase 11: **MVP validado em CPU** numa sessão real do Colab gratuito
   (23 de Dezembro de 2026; ver `docs/COLAB_ACCEPTANCE_TEST.md`). GPU,
   uso móvel e Drive continuam `NOT_TESTED`.
+
+## Correcções pós-auditoria (branch `fix/audit-p1-p2`)
+
+Achados A1–A16 das auditorias técnicas de 23 de Dezembro de 2026:
+restauração de estado no notebook, opção GPU explícita (validação em
+GPU real pendente), gestão de contexto no chat, exportação sem
+benchmark, divergência modelo escolhido/carregado travada, células
+idempotentes, download com `.part` completo, pré-verificação mais
+estrita com travão no download, escape HTML, CI leve e docs alinhadas.
