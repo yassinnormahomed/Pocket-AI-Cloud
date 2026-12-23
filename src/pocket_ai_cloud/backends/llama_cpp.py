@@ -62,13 +62,17 @@ def ensure_backend_installed(
     Com gpu=True e uma variante CPU já instalada, reinstala a variante
     CUDA (antes era ignorado silenciosamente — achado A2 da auditoria).
     """
-    if _import_llama_cpp() is not None and (not gpu or gpu_offload_supported()):
-        return
+    if _import_llama_cpp() is not None:
+        if not gpu or gpu_offload_supported():
+            return
+        raise BackendUnavailable(
+            "A variante CPU do backend já está carregada neste runtime; "
+            "reinstalar a CUDA não a substitui em memória. Reinicia o "
+            "runtime (Runtime > Reiniciar sessão), marca USAR_GPU antes "
+            "da primeira carga e executa as secções outra vez."
+        )
     run = runner or subprocess.run
-    command = install_command(gpu=gpu)
-    if gpu and _import_llama_cpp() is not None:
-        command = command + ["--force-reinstall", "--no-deps"]
-    result = run(command, capture_output=True, text=True)
+    result = run(install_command(gpu=gpu), capture_output=True, text=True)
     if getattr(result, "returncode", 1) != 0 or _import_llama_cpp() is None:
         variant = "GPU/CUDA" if gpu else "CPU"
         raise BackendUnavailable(

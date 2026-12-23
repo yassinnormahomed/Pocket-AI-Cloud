@@ -38,25 +38,32 @@ class ChatEngine:
         self.last_turn: Optional[ChatTurn] = None
         self.trimmed_messages = 0
 
-    def _fit_context(self) -> None:
-        """A6: corta os turnos mais antigos antes de exceder o contexto.
+    def _messages_for_send(self) -> list:
+        """A6: vista aparada para o backend; o histórico fica intacto.
 
-        Orçamento = contexto - reserva para a resposta - margem. A
-        contagem é uma estimativa declarada; o corte é registado em
-        `trimmed_messages` e nunca apaga a mensagem de sistema nem a
-        pergunta actual.
+        Corta pares completos (pergunta+resposta) mais antigos até caber
+        no orçamento estimado, nunca começa por `assistant`, e regista
+        quantas mensagens ficaram fora do envio em `trimmed_messages`.
         """
         budget = max(
             256,
             self.config.context_size - self.config.max_output_tokens - 128,
         )
         messages = self.conversation.to_messages()
-        total = sum(estimate_tokens(m["content"]) + 4 for m in messages)
-        while total > budget and len(self.conversation) > 1:
-            oldest = self.conversation.messages[0]
-            total -= estimate_tokens(oldest["content"]) + 4
-            self.conversation.drop_oldest()
-            self.trimmed_messages += 1
+        head = messages[:1] if messages and messages[0]["role"] == "system" else []
+        body = messages[len(head):]
+        def cost(ms):
+            return sum(estimate_tokens(m["content"]) + 4 for m in ms)
+        trimmed = 0
+        while len(body) > 1 and cost(head + body) > budget:
+            drop = 2 if len(body) > 2 else 1
+            body = body[drop:]
+            trimmed += drop
+        while body and body[0]["role"] == "assistant" and len(body) > 1:
+            body = body[1:]
+            trimmed += 1
+        self.trimmed_messages = trimmed
+        return head + body
 
     def send(self, text: str) -> ChatTurn:
         text = (text or "").strip()
@@ -68,10 +75,9 @@ class ChatEngine:
                 "antes de conversar."
             )
         self.conversation.add_user(text)
-        self._fit_context()
         try:
             result = self.backend.generate_chat(
-                self.conversation.to_messages(), self.config
+                self._messages_for_send(), self.config
             )
         except Exception:
             # Não poluir o histórico com uma pergunta sem resposta.
@@ -89,7 +95,13 @@ class ChatEngine:
     def status_line(self) -> str:
         info = self.backend.get_runtime_info()
         model = info.model_path or "nenhum"
-        return (
+        linha = (
             f"Modelo: {model} | estado: {info.state} | dispositivo: {info.device} | "
             f"mensagens na conversa: {len(self.conversation)}"
         )
+        if self.trimmed_messages:
+            linha += (
+                f" | aviso: {self.trimmed_messages} mensagens antigas "
+                "fora do envio (limite de contexto)"
+            )
+        return linha
