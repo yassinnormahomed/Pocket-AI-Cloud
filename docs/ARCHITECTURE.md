@@ -1,0 +1,66 @@
+# Arquitectura — Pocket AI Cloud
+
+## Visão geral
+
+```text
+Telefone / PC (navegador)
+        │  abre e executa
+        ▼
+Google Colab gratuito (runtime temporário, interface Jupyter)
+        │  notebook/pocket_ai_cloud.ipynb (bootstrap + controlos)
+        ▼
+Pocket AI Core (src/pocket_ai_cloud/, Python)
+        │  fases seguintes: diagnóstico → modelos HF → pré-verificação
+        │  → backend GGUF (llama.cpp) → chat → benchmark → exportação
+        ▼
+CPU / RAM / GPU atribuídos pelo Colab nessa sessão
+```
+
+O Colab fornece a máquina temporária e a interface do notebook. O projecto
+fornece o código, a organização e a experiência dentro do notebook. Não há
+servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
+
+## Estrutura actual (Fase 1)
+
+```text
+/
+├── Pocket_AI_Cloud_Proposta_Free_First.md
+├── Pocket_AI_Cloud_Plano_Implementacao_Muse.md
+├── README.md
+├── pyproject.toml
+├── .gitignore
+├── notebooks/
+│   └── pocket_ai_cloud.ipynb     # porta de entrada no Colab
+├── src/
+│   └── pocket_ai_cloud/
+│       ├── __init__.py           # versão do pacote
+│       └── config.py             # valores por defeito validados, sem segredos
+├── tests/
+│   └── unit/
+│       └── test_config.py
+└── docs/
+    ├── ARCHITECTURE.md
+    ├── DECISIONS.md
+    ├── TEST_PLAN.md
+    └── IMPLEMENTATION_STATUS.md
+```
+
+Módulos futuros (`diagnostics/`, `models/`, `backends/`, `chat/`,
+`benchmarks/`, `storage/`, `ui/`, `utils/`) só nascem na fase em que tiverem
+responsabilidade real — sem pastas vazias nem camadas por antecipação
+(plano, §3.2). As responsabilidades previstas de cada um estão na tabela da
+secção 3.1 do plano de implementação.
+
+## Bootstrap (plano, §3.3)
+
+A primeira célula do notebook:
+
+1. Tenta importar `pocket_ai_cloud` (sessão já preparada).
+2. Se falhar, clona o repositório público (branch configurável no
+   formulário da célula) para a pasta de trabalho do runtime, ou actualiza
+   o clone existente com `fetch` + `checkout` + `pull --ff-only`.
+3. Coloca `src/` no caminho de importação e importa o pacote.
+4. Mostra versão, branch e commit carregados.
+5. Falha com mensagem accionável se não conseguir obter o código.
+
+Sem tokens guardados no notebook: o repositório é público.

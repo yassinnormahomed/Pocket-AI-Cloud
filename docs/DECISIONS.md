@@ -1,0 +1,42 @@
+# Decisões técnicas — Pocket AI Cloud
+
+Registo conforme o plano, §15.1: problema, decisão, alternativas, razão,
+limitações, data e fase.
+
+## D1 — Repositório público para bootstrap sem token
+
+- **Problema:** o notebook aberto a partir do GitHub precisa de obter o
+  código no runtime do Colab; repositório privado exigiria token manual.
+- **Decisão:** tornar `yassinnormahomed/Pocket-AI-Cloud` público
+  (decisão do utilizador, 23 de Dezembro de 2026).
+- **Alternativas:** token manual sem persistir; notebook autónomo com
+  todo o código em células.
+- **Razão:** bootstrap simples e reproduzível, link "Open in Colab"
+  directo, auditoria externa fácil.
+- **Limitações:** todo o código e documentação são visíveis; nunca
+  guardar segredos no repositório (reforçado pelo `.gitignore`).
+- **Data/fase:** 2026-12-23, Fase 0.
+
+## D2 — `pyproject.toml` com setuptools, zero dependências na Fase 1
+
+- **Problema:** definir o pacote sem impor instalações pesadas no arranque
+  do notebook (plano, §7.3: dependências pesadas só sob demanda).
+- **Decisão:** `pyproject.toml` mínimo (setuptools, layout `src/`),
+  `dependencies = []`; o bootstrap usa apenas `git` + `sys.path`.
+- **Alternativas:** `requirements.txt`; instalar o pacote com `pip -e .`
+  no bootstrap.
+- **Razão:** importação rápida e sem rede extra além do clone; dependências
+  reais (Hugging Face, backend GGUF) entram nas fases que as usam, com
+  versões fixadas após teste.
+- **Limitações:** fora do notebook, quem clonar precisa de `PYTHONPATH=src`
+  ou `pip install -e .`.
+- **Data/fase:** 2026-12-23, Fase 1.
+
+## D3 — Testes com `unittest` da biblioteca padrão
+
+- **Problema:** testar sem acrescentar dependências de desenvolvimento.
+- **Decisão:** `unittest` + descoberta em `tests/unit/`.
+- **Alternativas:** pytest.
+- **Razão:** custo zero, corre em qualquer Python ≥3.10, incluindo Colab.
+- **Limitações:** menos conveniências que pytest; reavaliar se a suite crescer.
+- **Data/fase:** 2026-12-23, Fase 1.

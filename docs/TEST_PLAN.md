@@ -1,0 +1,25 @@
+# Plano de testes — Pocket AI Cloud
+
+Estados por caso: `PASS`, `FAIL`, `NOT_TESTED`, `BLOCKED` (plano, §13.3).
+Testes locais nunca substituem o teste real no Colab (plano, §13.1).
+
+## Automatizados (locais)
+
+| Teste | Comando | Estado |
+|---|---|---|
+| Unitários de pacote/configuração | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |
+| Notebook `.ipynb` válido (JSON + células Python compilam) | script de validação na Fase 1 | ver IMPLEMENTATION_STATUS |
+| Bootstrap a partir do GitHub (clone público + importação) | simulação local em pasta temporária | ver IMPLEMENTATION_STATUS |
+
+## Manuais no Colab real
+
+Definidos na Fase 11 em `docs/COLAB_ACCEPTANCE_TEST.md` (ainda não existe).
+Até lá, qualquer comportamento no Colab é `NOT_TESTED`, incluindo a
+abertura do notebook pelo link do README e a compatibilidade móvel.
+
+## Por fase
+
+Cada fase acrescenta aqui os testes exigidos pela sua secção do plano
+(diagnóstico §4.5, catálogo §5.5, download §6.5, backend §7.6, chat §8.6,
+falhas §11.4), com fixtures/mocks para não depender da Internet nos
+testes unitários.
