@@ -106,7 +106,7 @@ para revisão, sem fusão automática (plano, §2.3):
 | 6 | Chat integrado no notebook | `IMPLEMENTED` |
 | 7 | Benchmark e medição de desempenho | `IMPLEMENTED` |
 | 8 | Histórico, configurações e persistência opcional | `PENDING` |
-| 9 | Robustez, segurança e recuperação | `PENDING` |
+| 9 | Robustez, segurança e recuperação | `IMPLEMENTED` |
 | 10 | Notebook final e experiência de utilização | `PENDING` |
 | 11 | Testes finais e validação no Colab | `PENDING` |
 
@@ -558,4 +558,48 @@ Drive num Colab real por validar (Fase 11).
 - Licença do próprio projecto: continua por decidir pelo utilizador.
 
 **Próximo passo:** Fase 9 (robustez/segurança/recuperação) apenas com
+instrução do utilizador.
+
+---
+
+## Fase 9 — Robustez, segurança e recuperação
+
+**Estado:** `IMPLEMENTED` — recuperação provada localmente; reinício de
+um runtime Colab real por validar (Fase 11).
+**Data:** 23 de Dezembro de 2026
+
+### Implementado
+
+- `utils/recovery.py` — estado de sessão pequeno e sem segredos
+  (modelo, configuração, conversa) com guardar/restaurar validado
+  (versão, ficheiro corrompido/incompleto com erro accionável),
+  instruções de recuperação após reinício e tradução de falhas para
+  "o que aconteceu + próximo passo" (memória, 404, gated, limite,
+  integridade, rede). Restaurar nunca descarrega nem instala sozinho.
+- `docs/SECURITY.md` — auditoria registada.
+- Notebook: secção 11 guarda/descarrega o estado e mostra a recuperação.
+
+### Auditoria (evidência)
+
+- Nenhum `shell=True`/`eval`/`exec`; subprocessos só com listas de
+  argumentos (`nvidia-smi` só leitura, `pip install` da versão fixada).
+- Nenhum segredo em código, notebook ou docs; hosts externos apenas
+  `huggingface.co`, `github.com` e `abetlen.github.io`.
+
+### Evidência
+
+- `python3 -m unittest discover -s tests/unit -v` → **70 testes, OK**
+  (5 novos): round-trip de estado, ausente/corrompido/versão errada,
+  ausência de chaves de segredo, sete classes de erro com próximo passo.
+- **Simulação de reinício:** estado guardado e restaurado com modelo,
+  contexto e 2 mensagens intactos.
+- Notebook válido: 23 células, código compila, sem outputs.
+- Commit agrupado `66a4445` (8 ficheiros), PR #1 actualizado, sem fusão.
+
+### Não testado / riscos que permanecem
+
+- Reinício real de runtime Colab e recuperação completa: `NOT_TESTED`.
+- Licença do próprio projecto: continua por decidir pelo utilizador.
+
+**Próximo passo:** Fase 10 (notebook final e documentação) apenas com
 instrução do utilizador.
