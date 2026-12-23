@@ -20,7 +20,7 @@ O Colab fornece a máquina temporária e a interface do notebook. O projecto
 fornece o código, a organização e a experiência dentro do notebook. Não há
 servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
 
-## Estrutura actual (Fase 4)
+## Estrutura actual (Fase 5)
 
 ```text
 /
@@ -45,13 +45,18 @@ servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
 │           ├── huggingface.py    # API REST oficial, erros accionáveis
 │           ├── metadata.py       # metadados normalizados, sem inventar
 │           ├── preflight.py      # Fase 4: estimativa conservadora
-│           └── files.py          # Fase 4: download confirmado/retoma/SHA
+│           ├── files.py          # Fase 4: download confirmado/retoma/SHA
+│       └── backends/             # Fase 5: inferência GGUF no runtime
+│           ├── __init__.py
+│           ├── base.py           # contrato, estados e erros
+│           └── llama_cpp.py      # llama-cpp-python, instalação sob demanda
 ├── tests/
 │   └── unit/
 │       ├── test_config.py
 │       ├── test_diagnostics.py
 │       ├── test_models.py
-│       └── test_preflight_download.py
+│       ├── test_preflight_download.py
+│       └── test_backends.py
 └── docs/
     ├── ARCHITECTURE.md
     ├── DECISIONS.md
@@ -59,7 +64,7 @@ servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
     └── IMPLEMENTATION_STATUS.md
 ```
 
-Módulos futuros (`backends/`, `chat/`,
+Módulos futuros (`chat/`,
 `benchmarks/`, `storage/`, `ui/`, `utils/`) só nascem na fase em que tiverem
 responsabilidade real — sem pastas vazias nem camadas por antecipação
 (plano, §3.2). As responsabilidades previstas de cada um estão na tabela da

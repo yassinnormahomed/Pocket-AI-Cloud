@@ -7,6 +7,9 @@ Testes locais nunca substituem o teste real no Colab (plano, §13.1).
 
 | Teste | Comando | Estado |
 |---|---|---|
+| Unitários de backend (mocks: carga/geração/descarga, GGUF inválido, falha de carga, recarga) | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |
+| Manual local CPU: gerar 40 tokens com `stories15M-q4_0.gguf` via backend | venv local + llama-cpp-python 0.3.38 | ver IMPLEMENTATION_STATUS |
+| Backend num Colab real (CPU e GPU) | Fase 11 | `NOT_TESTED` |
 | Unitários de pré-verificação/download (mocks: estados, confirmação, retoma Range, interrupção, tamanho/SHA divergentes, traversal) | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |
 | Manual real: download de `tinyllamas/stories260K.gguf` (1,18 MB) de `ggml-org/models` | script local para /tmp | ver IMPLEMENTATION_STATUS |
 | Unitários de catálogo HF (mocks: id inválido, 404, privado/gated, 429, sem GGUF, sem licença, ficheiro grande, selecção) | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |

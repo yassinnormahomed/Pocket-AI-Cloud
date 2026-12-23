@@ -88,3 +88,20 @@ limitações, data e fase.
 - **Limitações:** sem downloads paralelos por chunks; retoma depende de
   o servidor honrar `Range` (se responder 200, recomeça do zero).
 - **Data/fase:** 2026-12-23, Fase 4.
+
+## D7 — Backend llama-cpp-python com wheel CPU pré-compilada, versão fixada
+
+- **Problema:** executar GGUF dentro do runtime sem compilar do código
+  (compilação via PyPI demorou >4 min sem terminar na prova local) e sem
+  assumir GPU (plano, §7.2/§7.3).
+- **Decisão:** `llama-cpp-python==0.3.38` da wheel CPU pré-compilada do
+  índice oficial do projecto
+  (`https://abetlen.github.io/llama-cpp-python/whl/cpu`), instalação sob
+  demanda na célula do motor. Variante CUDA (`whl/cu124`) preparada mas
+  `NOT_TESTED` até prova num Colab com GPU; falha GPU → caminho CPU.
+- **Alternativas:** compilar do PyPI; binário llama.cpp solto; Ollama.
+- **Razão:** instalação local medida em ~28 s, API Python estável
+  (`Llama`, `create_chat_completion`), carga/descarga controláveis.
+- **Limitações:** wheel CPU não usa GPU; contexto acima do treino do
+  modelo gera aviso do llama.cpp; prova em Colab real pendente (Fase 11).
+- **Data/fase:** 2026-12-23, Fase 5.
