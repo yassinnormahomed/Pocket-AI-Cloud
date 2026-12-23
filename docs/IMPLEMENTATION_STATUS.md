@@ -642,3 +642,19 @@ execução completa num Colab real é a Fase 11.
 
 **Próximo passo:** Fase 11 (validação real no Colab) com uma sessão do
 utilizador, apenas com instrução dele.
+
+---
+
+## Tentativa de validação no Colab (Fase 11, em curso)
+
+**Data:** 23 de Dezembro de 2026, sessão do utilizador.
+
+- Primeira evidência real de Colab: a secção 7 instalou o backend e
+  `check_availability()` devolveu `available=True, version='0.3.38'`
+  no runtime do Colab.
+- Falha encontrada: `NameError: caminho_modelo is not defined` — a
+  secção 6 (download) não tinha sido executada/confirmada nessa sessão
+  e a secção 7 assumia a variável. Corrigido: a secção 7 procura um
+  único `.gguf` em `modelos/` e, se não houver, explica exactamente o
+  passo em falta em vez de um NameError cru.
+- Fase 11 continua em curso; MVP ainda **não** validado.
