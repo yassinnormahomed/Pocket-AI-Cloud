@@ -516,3 +516,46 @@ exportável com condições suficientes para interpretar o teste.
 
 **Próximo passo:** Fase 8 (histórico/exportação) apenas com instrução
 do utilizador.
+
+---
+
+## Fase 8 — Histórico e exportação
+
+**Estado:** `IMPLEMENTED` — exportação provada localmente; descarga e
+Drive num Colab real por validar (Fase 11).
+**Data:** 23 de Dezembro de 2026
+
+### Implementado
+
+- `storage/exporters.py` — registo de sessão (data/hora, modelo com
+  repositório/ficheiro/licença, configuração, resumo do ambiente,
+  conversa, benchmarks) exportável em Markdown e JSON; chaves que
+  pareçam segredos são removidas recursivamente; gravação com nome
+  datado que nunca sobrescreve ficheiros existentes em silêncio.
+- Google Drive apenas opcional: `copy_to_drive` exige confirmação
+  explícita e Drive já montado pelo utilizador, recusa sobrescrever e
+  nunca guarda pesos por defeito (plano, §10.3).
+- Notebook: secção 10 exporta, descarrega pelo navegador no Colab ou
+  copia para o Drive só com a opção marcada pelo utilizador.
+
+### Evidência
+
+- `python3 -m unittest discover -s tests/unit -v` → **65 testes, OK**
+  (5 novos): round-trip JSON, conteúdo Markdown, redacção de um
+  `hf_token` de teste, não-sobrescrita, formato inválido, Drive sem
+  confirmação/sem montagem/já existente.
+- **Exportação real local:** sessão com conversa e diagnóstico gravada
+  em Markdown (937 bytes) e JSON (1072 bytes), conteúdo conferido.
+- Um erro apanhado antes do envio: o exportador lia `config.gpu_layers`,
+  campo que a configuração não tem; corrigido e registado aqui.
+- Notebook válido: 21 células, código compila, sem outputs.
+- Commit agrupado `1186ae5` (7 ficheiros), PR #1 actualizado, sem fusão.
+
+### Não testado / riscos que permanecem
+
+- Descarga pelo navegador e montagem do Drive num Colab real:
+  `NOT_TESTED` (Fase 11).
+- Licença do próprio projecto: continua por decidir pelo utilizador.
+
+**Próximo passo:** Fase 9 (robustez/segurança/recuperação) apenas com
+instrução do utilizador.
