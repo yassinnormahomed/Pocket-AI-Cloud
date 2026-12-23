@@ -8,14 +8,15 @@ expostos, túneis, SSH ou mecanismos para contornar limites).
 
 ## Estado
 
-**Experimental — Fase 10 de 11, validação no Colab pendente.** O
-notebook final de 12 secções cobre diagnóstico, escolha de modelo
-GGUF, pré-verificação, download controlado, backend llama.cpp, chat,
-benchmark, exportação e recuperação de estado. Tudo foi provado
-localmente em CPU (70 testes unitários e execuções reais com um modelo
-pequeno); **ainda não foi executado num Google Colab real** — é a
-Fase 11, e só depois dela o MVP será declarado validado. Estado
-detalhado e evidências em
+**MVP validado em CPU no Colab gratuito (23 de Dezembro de 2026).** O
+notebook de 12 secções cobre diagnóstico, escolha de modelo GGUF,
+pré-verificação, download controlado, backend llama.cpp, chat,
+benchmark, exportação e recuperação de estado — executado de ponta a
+ponta numa sessão real do Colab (Xeon 2 vCPU, sem GPU, Qwen2.5-0.5B
+Q4_K_M). Runtime com GPU, uso móvel e Google Drive continuam por
+testar. Evidência em
+[`docs/COLAB_ACCEPTANCE_TEST.md`](docs/COLAB_ACCEPTANCE_TEST.md) e estado
+detalhado em
 [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md).
 
 ## Abrir no Colab (branch de trabalho)

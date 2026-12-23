@@ -15,6 +15,6 @@ fase em `docs/IMPLEMENTATION_STATUS.md`.
   condições registadas, exportação da sessão em Markdown/JSON com Drive
   opcional, recuperação de estado após reinício e notebook final de
   12 secções.
-- Ainda não validado: execução completa num Google Colab real (CPU e
-  GPU), widgets e uso móvel. O MVP só será declarado validado após a
-  Fase 11.
+- Fase 11: **MVP validado em CPU** numa sessão real do Colab gratuito
+  (23 de Dezembro de 2026; ver `docs/COLAB_ACCEPTANCE_TEST.md`). GPU,
+  uso móvel e Drive continuam `NOT_TESTED`.

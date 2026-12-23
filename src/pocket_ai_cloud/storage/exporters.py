@@ -22,8 +22,21 @@ from ..chat.conversation import Conversation
 from ..config import PocketAIConfig
 from ..diagnostics import RuntimeDiagnostics, format_diagnostics
 
-_SENSITIVE = ("token", "password", "secret", "api_key", "apikey",
+_SENSITIVE = ("password", "secret", "api_key", "apikey",
               "authorization", "cookie", "credential")
+# "token" sozinho apanhava campos legítimos como max_output_tokens e
+# completion_tokens (bug apanhado na validação real no Colab); só são
+# sensíveis chaves de credencial terminadas em _token ou iguais a token.
+_SENSITIVE_SUFFIXES = ("_token",)
+
+
+def _is_sensitive(key: object) -> bool:
+    name = str(key).lower()
+    return (
+        name == "token"
+        or name.endswith(_SENSITIVE_SUFFIXES)
+        or any(word in name for word in _SENSITIVE)
+    )
 
 
 class ExportError(Exception):
@@ -36,7 +49,7 @@ def redact(value: Any) -> Any:
         return {
             key: redact(item)
             for key, item in value.items()
-            if not any(word in str(key).lower() for word in _SENSITIVE)
+            if not _is_sensitive(key)
         }
     if isinstance(value, list):
         return [redact(item) for item in value]

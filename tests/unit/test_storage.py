@@ -53,6 +53,15 @@ class TestExport(unittest.TestCase):
             self.assertNotEqual(first, second)
             self.assertTrue(first.exists() and second.exists())
 
+    def test_token_count_fields_survive_redaction(self):
+        # Regressão da validação no Colab: max_output_tokens e
+        # completion_tokens são métricas, não credenciais.
+        from pocket_ai_cloud.storage import redact
+        data = redact({"max_output_tokens": 512, "completion_tokens": 40,
+                       "hf_token": "segredo", "token": "segredo"})
+        self.assertEqual(data, {"max_output_tokens": 512,
+                                "completion_tokens": 40})
+
     def test_bad_format(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ExportError):

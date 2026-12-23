@@ -55,7 +55,7 @@ class TestState(unittest.TestCase):
 
     def test_state_has_no_secret_keys(self):
         text = json.dumps(make_state().to_dict()).lower()
-        for word in ("token", "password", "secret"):
+        for word in ('"hf_token"', '"password"', '"secret"', '"api_key"'):
             self.assertNotIn(word, text)
 
 
