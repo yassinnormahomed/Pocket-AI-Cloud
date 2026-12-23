@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Modelos e caches (nunca versionar pesos)
+*.gguf
+/models/
+.cache/
+huggingface/
+
+# Exportações locais do utilizador
+exports/
+*.local.json
+
+# Segredos e credenciais
+.env
+.env.*
+*.token
+credentials*.json
