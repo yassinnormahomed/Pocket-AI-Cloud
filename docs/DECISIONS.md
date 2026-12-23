@@ -55,3 +55,20 @@ limitações, data e fase.
 - **Limitações:** `/proc` é Linux (o Colab é Linux); fora dele, RAM pode
   ficar indisponível sem `psutil`. Só GPU NVIDIA é detectada.
 - **Data/fase:** 2026-12-23, Fase 2.
+
+## D5 — Catálogo Hugging Face via API REST oficial, sem biblioteca nova
+
+- **Problema:** consultar repositórios e ficheiros GGUF com tamanho e
+  licença antes de qualquer download (plano, §5), sem instalar
+  dependências pesadas no arranque.
+- **Decisão:** API REST oficial documentada
+  (`GET /api/models/{id}?blobs=true`) com `urllib` da biblioteca padrão,
+  sem token para repositórios públicos; fetcher injectável para testes
+  com mocks. A biblioteca `huggingface_hub` fica para a Fase 4 se o
+  download com retoma/cache a justificar.
+- **Alternativas:** instalar `huggingface_hub` já na Fase 3.
+- **Razão:** zero dependências, resposta verificada ao vivo num
+  repositório real, erros HTTP traduzidos em mensagens accionáveis.
+- **Limitações:** repositórios privados/gated ficam fora do âmbito;
+  limites de pedidos da API pública aplicam-se (HTTP 429 tratado).
+- **Data/fase:** 2026-12-23, Fase 3.

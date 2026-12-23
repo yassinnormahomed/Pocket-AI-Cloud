@@ -10,7 +10,7 @@ __pycache__/
 
 # Modelos e caches (nunca versionar pesos)
 *.gguf
-models/
+/models/
 .cache/
 huggingface/
 
