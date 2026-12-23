@@ -104,7 +104,7 @@ para revisão, sem fusão automática (plano, §2.3):
 | 4 | Pré-verificação de recursos e download controlado | `VALIDATED` |
 | 5 | Backend de inferência GGUF | `IMPLEMENTED` |
 | 6 | Chat integrado no notebook | `IMPLEMENTED` |
-| 7 | Benchmark e medição de desempenho | `PENDING` |
+| 7 | Benchmark e medição de desempenho | `IMPLEMENTED` |
 | 8 | Histórico, configurações e persistência opcional | `PENDING` |
 | 9 | Robustez, segurança e recuperação | `PENDING` |
 | 10 | Notebook final e experiência de utilização | `PENDING` |
@@ -469,3 +469,50 @@ está `VALIDATED`.
 - Licença do próprio projecto: continua por decidir pelo utilizador.
 
 **Próximo passo:** Fase 7 (benchmark) apenas com instrução do utilizador.
+
+---
+
+## Fase 7 — Benchmark e medição de desempenho
+
+**Estado:** `IMPLEMENTED` — provado localmente em CPU; benchmark num
+Colab real por validar (Fase 11).
+**Data:** 23 de Dezembro de 2026
+
+### Implementado
+
+- `benchmarks/runner.py` — cenários fixos `curto`/`medio` sem dados
+  pessoais; cada resultado regista timestamp, modelo/ficheiro,
+  quantização, backend e versão, dispositivo confirmado, CPU/GPU
+  detectada, Colab sim/não, contexto/temperatura/máx. tokens, tempos de
+  download/carga quando fornecidos, geração, tokens, tokens/s, RAM/VRAM
+  antes/depois e estado `PASS`/`FAIL` com erro (falha registada, não
+  escondida). Aviso permanente contra comparações entre hardware
+  diferente e velocidades universais (plano, §9.2).
+- Exportação JSON, CSV e Markdown sem segredos (plano, §9.4).
+- Notebook: secção 9 executa os dois cenários e apresenta resultados.
+
+### Evidência
+
+- `python3 -m unittest discover -s tests/unit -v` → **60 testes, OK**
+  (4 novos): condições registadas, tokens/s calculado, falha registada
+  sem excepção, cenário desconhecido rejeitado, exportações com
+  round-trip JSON/CSV.
+- **Benchmark real local (CPU, não é Colab):** Qwen2.5-0.5B-Instruct
+  Q4_K_M, contexto 2048, máx. 64 tokens — cenário curto: 64 tokens em
+  3,7 s (**17,2 tokens/s**); médio: 64 tokens em 3,5 s
+  (**18,3 tokens/s**). CPU local AMD EPYC, sem GPU.
+- Notebook válido: 19 células, código compila, sem outputs.
+- Commit agrupado `c44779f` (7 ficheiros), PR #1 actualizado, sem fusão.
+
+Critério funcional da fase cumprido localmente: benchmark repetível e
+exportável com condições suficientes para interpretar o teste.
+
+### Não testado / riscos que permanecem
+
+- Benchmark num Colab real (CPU/GPU): `NOT_TESTED` (Fase 11).
+- Tempo até ao primeiro token não exposto pelo backend actual;
+  registado como ausente, não inventado.
+- Licença do próprio projecto: continua por decidir pelo utilizador.
+
+**Próximo passo:** Fase 8 (histórico/exportação) apenas com instrução
+do utilizador.
