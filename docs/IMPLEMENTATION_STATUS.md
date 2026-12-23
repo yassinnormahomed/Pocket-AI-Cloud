@@ -12,7 +12,7 @@ Estados usados: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IMPLEMENTED`,
 
 ## Fase 0 — Inspecção do repositório e preparação
 
-**Estado:** `IN_PROGRESS`
+**Estado:** `VALIDATED`
 **Data da inspecção:** 23 de Dezembro de 2026
 
 ### Estado real encontrado
@@ -97,7 +97,7 @@ para revisão, sem fusão automática (plano, §2.3):
 
 | Fase | Descrição | Estado |
 |---|---|---|
-| 0 | Inspecção do repositório e preparação | `IN_PROGRESS` |
+| 0 | Inspecção do repositório e preparação | `VALIDATED` |
 | 1 | Estrutura do projecto | `PENDING` |
 | 2 | Diagnóstico do runtime | `PENDING` |
 | 3 | Catálogo e selecção de modelos do Hugging Face | `PENDING` |
@@ -129,6 +129,14 @@ documentos de referência permanecem intactos na raiz.
 **Não testado:** tudo o que depende de código ainda inexistente e do
 runtime Colab real.
 
-**Próximo passo:** enviar o branch, abrir o Pull Request de revisão e,
-com a confirmação no GitHub, fechar a Fase 0 como `VALIDATED`. A Fase 1 só
-começa com instrução do utilizador.
+**Entrega confirmada no GitHub:** branch `feat/pocket-ai-cloud-mvp`
+criado a partir de `main` (`beff682`), commit `cd2f27f`
+("docs: add Pocket AI Cloud implementation baseline") e Pull Request #1
+aberto para revisão, sem fusão:
+https://github.com/yassinnormahomed/Pocket-AI-Cloud/pull/1
+
+Critério de aceitação da Fase 0 cumprido: relatório fiel ao estado real,
+branch de trabalho seguro e plano adaptado sem perda de alterações
+existentes (não havia nenhuma).
+
+**Próximo passo:** Fase 1 apenas com instrução do utilizador.
