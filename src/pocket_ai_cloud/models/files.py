@@ -90,6 +90,18 @@ def download_gguf(
         if model_file.sha256 is None or _sha256_of(final) == model_file.sha256:
             return final
 
+    # A7: .part já completo (interrupção após o último byte) finaliza
+    # sem pedir Range, que daria HTTP 416 em todas as tentativas.
+    if part.exists() and expected is not None:
+        part_size = part.stat().st_size
+        if part_size == expected:
+            if model_file.sha256 is None or _sha256_of(part) == model_file.sha256:
+                part.replace(final)
+                return final
+            part.unlink(missing_ok=True)
+        elif part_size > expected:
+            part.unlink(missing_ok=True)
+
     free = shutil.disk_usage(dest_dir).free
     already = part.stat().st_size if part.exists() else 0
     if expected is not None and free < (expected - already):
@@ -106,6 +118,13 @@ def download_gguf(
     try:
         response = open_url(request)
     except urllib.error.HTTPError as exc:
+        if exc.code == 416 and already > 0:
+            # Range para lá do fim: o parcial não serve; recomeçar limpo.
+            part.unlink(missing_ok=True)
+            raise DownloadError(
+                "O ficheiro parcial estava inválido e foi descartado. "
+                "Executa o download outra vez para recomeçar do zero."
+            ) from exc
         raise DownloadError(
             f"O Hugging Face recusou o download (HTTP {exc.code}). "
             "O ficheiro pode ter sido removido ou exigir acesso gated."

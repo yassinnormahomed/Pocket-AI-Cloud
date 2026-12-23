@@ -29,7 +29,7 @@ Testes locais nunca substituem o teste real no Colab (plano, §13.1).
 
 ## Manuais no Colab real
 
-Definidos na Fase 11 em `docs/COLAB_ACCEPTANCE_TEST.md` (ainda não existe).
+Definidos na Fase 11 em `docs/COLAB_ACCEPTANCE_TEST.md` (existe).
 Até lá, qualquer comportamento no Colab é `NOT_TESTED`, incluindo a
 abertura do notebook pelo link do README e a compatibilidade móvel.
 

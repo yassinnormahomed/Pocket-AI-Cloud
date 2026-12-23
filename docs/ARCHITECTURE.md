@@ -20,7 +20,7 @@ O Colab fornece a máquina temporária e a interface do notebook. O projecto
 fornece o código, a organização e a experiência dentro do notebook. Não há
 servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
 
-## Estrutura actual (Fase 9)
+## Estrutura actual (MVP validado + correcções de auditoria)
 
 ```text
 /

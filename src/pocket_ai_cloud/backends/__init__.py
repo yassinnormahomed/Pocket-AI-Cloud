@@ -12,7 +12,12 @@ from .base import (
     GenerationResult,
     ModelLoadError,
 )
-from .llama_cpp import LlamaCppBackend, ensure_backend_installed, install_command
+from .llama_cpp import (
+    LlamaCppBackend,
+    ensure_backend_installed,
+    gpu_offload_supported,
+    install_command,
+)
 
 __all__ = [
     "STATE_EMPTY",
@@ -27,5 +32,6 @@ __all__ = [
     "LlamaCppBackend",
     "ModelLoadError",
     "ensure_backend_installed",
+    "gpu_offload_supported",
     "install_command",
 ]

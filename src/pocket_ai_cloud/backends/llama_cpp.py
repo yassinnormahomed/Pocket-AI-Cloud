@@ -44,12 +44,33 @@ def install_command(*, gpu: bool = False) -> list[str]:
     ]
 
 
+def gpu_offload_supported() -> bool:
+    """True só se o llama_cpp instalado declarar suporte a offload GPU."""
+    module = _import_llama_cpp()
+    check = getattr(module, "llama_supports_gpu_offload", None)
+    try:
+        return bool(check()) if callable(check) else False
+    except Exception:
+        return False
+
+
 def ensure_backend_installed(
     *, gpu: bool = False, runner: Optional[Callable[..., Any]] = None
 ) -> None:
-    """Instala o backend se faltar; levanta BackendUnavailable se falhar."""
+    """Instala o backend se faltar; levanta BackendUnavailable se falhar.
+
+    Com gpu=True e uma variante CPU já instalada, reinstala a variante
+    CUDA (antes era ignorado silenciosamente — achado A2 da auditoria).
+    """
     if _import_llama_cpp() is not None:
-        return
+        if not gpu or gpu_offload_supported():
+            return
+        raise BackendUnavailable(
+            "A variante CPU do backend já está carregada neste runtime; "
+            "reinstalar a CUDA não a substitui em memória. Reinicia o "
+            "runtime (Runtime > Reiniciar sessão), marca USAR_GPU antes "
+            "da primeira carga e executa as secções outra vez."
+        )
     run = runner or subprocess.run
     result = run(install_command(gpu=gpu), capture_output=True, text=True)
     if getattr(result, "returncode", 1) != 0 or _import_llama_cpp() is None:

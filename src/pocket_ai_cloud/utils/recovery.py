@@ -121,13 +121,14 @@ def load_state(path: str | Path) -> SessionState:
 
 _RECOVERY_STEPS = (
     "Se o runtime reiniciou ou desapareceu:",
-    "1. Executa outra vez a célula de arranque (secção 2) — ela repõe o código.",
+    "1. Executa outra vez a célula de arranque (secção 1) — ela repõe o código.",
     "2. Verifica o ambiente (secção 3): CPU/GPU e memória podem ser diferentes.",
-    "3. O modelo descarregado desapareceu com o runtime; descarrega-o outra vez "
-    "na secção 6 (a pré-verificação da secção 5 continua a valer).",
-    "4. Reinstala o motor e recarrega o modelo (secção 7).",
-    "5. Se guardaste o estado da sessão, restaura-o para recuperar a conversa "
-    "e as escolhas; exportações anteriores ficam onde as guardaste.",
+    "3. Se guardaste o estado da sessão, restaura-o na secção 11 para "
+    "recuperar a conversa e as escolhas de modelo/configuração.",
+    "4. Repete a escolha e pré-verificação do modelo (secções 4 e 5); o "
+    "modelo descarregado desapareceu com o runtime.",
+    "5. Descarrega outra vez (secção 6), reinstala o motor e recarrega "
+    "o modelo (secção 7). Exportações anteriores ficam onde as guardaste.",
 )
 
 

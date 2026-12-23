@@ -8,6 +8,7 @@ Compatibilidade móvel perfeita não é declarada sem teste real.
 
 from __future__ import annotations
 
+import html
 from typing import Callable, Optional
 
 from ..backends.base import BackendError
@@ -27,7 +28,7 @@ def build_chat_ui(engine: ChatEngine):
     """Constrói e devolve o widget de chat (requer ipywidgets)."""
     import ipywidgets as widgets
 
-    status = widgets.HTML(value=f"<b>{engine.status_line()}</b>")
+    status = widgets.HTML(value=f"<b>{html.escape(engine.status_line())}</b>")
     output = widgets.Output(layout=widgets.Layout(width="100%"))
     box = widgets.Textarea(
         placeholder="Escreve a tua mensagem…",
@@ -38,7 +39,7 @@ def build_chat_ui(engine: ChatEngine):
     buttons = widgets.HBox([send_button, clear_button])
 
     def refresh_status() -> None:
-        status.value = f"<b>{engine.status_line()}</b>"
+        status.value = f"<b>{html.escape(engine.status_line())}</b>"
 
     def on_send(_button) -> None:
         text = box.value
