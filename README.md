@@ -19,13 +19,12 @@ testar. Evidência em
 detalhado em
 [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md).
 
-## Abrir no Colab (branch de trabalho)
+## Abrir no Colab
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yassinnormahomed/Pocket-AI-Cloud/blob/feat/pocket-ai-cloud-mvp/notebooks/pocket_ai_cloud.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yassinnormahomed/Pocket-AI-Cloud/blob/main/notebooks/pocket_ai_cloud.ipynb)
 
-O link acima aponta para o branch de trabalho `feat/pocket-ai-cloud-mvp`
-enquanto o Pull Request não for fundido; depois da fusão passa a apontar
-para `main`.
+O link acima aponta para o branch `main` (MVP fundido a 23 de Dezembro
+de 2026, PR #1).
 
 A GPU do Colab gratuito **não é garantida**, o hardware varia por sessão e
 o runtime é temporário: ficheiros guardados apenas no disco da sessão

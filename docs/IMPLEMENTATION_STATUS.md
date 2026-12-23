@@ -679,3 +679,10 @@ Com isto, as Fases 5–11 passam a `VALIDATED` no caminho CPU. Restam
 decisões do utilizador: licença do projecto, fusão do PR #1 (e troca
 do Open in Colab para `main`) e testes futuros opcionais (GPU, móvel,
 Drive, modelo maior).
+
+## Fusão no main
+
+PR #1 fundido no `main` a 23 de Dezembro de 2026 por decisão do
+utilizador (merge commit `bbc4e0b`). Open in Colab e bootstrap do
+notebook passam a apontar para `main`. Licença do projecto continua
+por decidir pelo utilizador.
