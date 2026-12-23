@@ -8,10 +8,11 @@ expostos, túneis, SSH ou mecanismos para contornar limites).
 
 ## Estado
 
-**Experimental — Fase 5 de 11.** Estrutura, bootstrap, diagnóstico,
+**Experimental — Fase 6 de 11.** Estrutura, bootstrap, diagnóstico,
 catálogo GGUF, pré-verificação, download controlado e backend
 llama.cpp (CPU provado localmente; Colab real por validar na Fase 11)
-funcionais; chat e benchmark chegam nas fases seguintes. Estado detalhado e evidências em
+funcionais, com chat no notebook (widgets ou modo texto); benchmark e
+exportação chegam nas fases seguintes. Estado detalhado e evidências em
 [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md).
 
 ## Abrir no Colab (branch de trabalho)

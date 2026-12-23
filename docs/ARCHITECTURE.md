@@ -20,7 +20,7 @@ O Colab fornece a máquina temporária e a interface do notebook. O projecto
 fornece o código, a organização e a experiência dentro do notebook. Não há
 servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
 
-## Estrutura actual (Fase 5)
+## Estrutura actual (Fase 6)
 
 ```text
 /
@@ -50,13 +50,19 @@ servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
 │           ├── __init__.py
 │           ├── base.py           # contrato, estados e erros
 │           └── llama_cpp.py      # llama-cpp-python, instalação sob demanda
+│       ├── chat/                 # Fase 6: conversa em memória + motor
+│       │   ├── conversation.py
+│       │   └── engine.py
+│       └── ui/                   # Fase 6: widgets do notebook + fallback
+│           └── colab.py
 ├── tests/
 │   └── unit/
 │       ├── test_config.py
 │       ├── test_diagnostics.py
 │       ├── test_models.py
 │       ├── test_preflight_download.py
-│       └── test_backends.py
+│       ├── test_backends.py
+│       └── test_chat.py
 └── docs/
     ├── ARCHITECTURE.md
     ├── DECISIONS.md
