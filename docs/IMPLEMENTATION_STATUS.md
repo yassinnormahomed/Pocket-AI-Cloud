@@ -100,7 +100,7 @@ para revisão, sem fusão automática (plano, §2.3):
 | 0 | Inspecção do repositório e preparação | `VALIDATED` |
 | 1 | Estrutura do projecto | `VALIDATED` |
 | 2 | Diagnóstico do runtime | `VALIDATED` |
-| 3 | Catálogo e selecção de modelos do Hugging Face | `PENDING` |
+| 3 | Catálogo e selecção de modelos do Hugging Face | `VALIDATED` |
 | 4 | Pré-verificação de recursos e download controlado | `PENDING` |
 | 5 | Backend de inferência GGUF | `PENDING` |
 | 6 | Chat integrado no notebook | `PENDING` |
@@ -254,3 +254,62 @@ apenas porque não existe GPU.
 
 **Próximo passo:** Fase 3 (catálogo Hugging Face) apenas com instrução
 do utilizador.
+
+---
+
+## Fase 3 — Catálogo e selecção de modelos do Hugging Face
+
+**Estado:** `VALIDATED`
+**Data:** 23 de Dezembro de 2026
+
+### Implementado
+
+Pacote `src/pocket_ai_cloud/models/` (decisão D5), consulta e selecção
+sem qualquer download:
+
+- `huggingface.py` — API REST oficial (`/api/models/{id}?blobs=true`)
+  via biblioteca padrão, sem token para repositórios públicos.
+  Validação do identificador `autor/nome`; erros accionáveis:
+  `InvalidRepoId`, `RepoNotFound` (404), `RepoAccessError` (401/403,
+  privado/gated fora do âmbito), `CatalogNetworkError` (rede/429/5xx),
+  `NoGGUFFiles`, `InvalidSelection`. Nunca executa código remoto.
+- `metadata.py` — `ModelRepoInfo`/`ModelFile` normalizados: ficheiros
+  GGUF ordenados por tamanho, tamanho e SHA-256 quando publicados,
+  licença declarada ou `None` (nunca inventada), gated, data de
+  modificação, avisos. Quantização inferida do nome e identificada
+  como inferência.
+- Selecção explícita com `select_gguf_file()`; rejeita não-GGUF e
+  ficheiros inexistentes listando os disponíveis. Nunca escolhe pelo
+  utilizador nem assume Q4 como melhor opção (plano, §5.3).
+- Notebook: secção 4 "Escolher modelo" com formulário
+  repositório/ficheiro e aviso de que nada é descarregado.
+- Correcção apanhada antes do envio: o `.gitignore` tinha `models/`,
+  que ignorava também `src/pocket_ai_cloud/models/`; passou a `/models/`.
+
+### Evidência
+
+- `python3 -m unittest discover -s tests/unit -v` → **28 testes, OK**
+  (13 novos com mocks, sem Internet): id válido/malformado, múltiplos
+  GGUF ordenados, 404, privado/gated, 429/500, sem GGUF, sem licença,
+  aviso gated, ficheiro de 20 GiB, selecção e rejeições, inferência de
+  quantização.
+- **Teste manual real à API oficial** (sem download):
+  `Qwen/Qwen2.5-0.5B-Instruct-GGUF` → licença declarada `apache-2.0`,
+  não gated, 9 ficheiros GGUF de 0,39 a 1,18 GiB listados com
+  quantização inferida; selecção de
+  `qwen2.5-0.5b-instruct-q4_k_m.gguf` (491 400 032 bytes, SHA-256
+  publicado) confirmada.
+- Notebook válido: 9 células, código compila, sem outputs.
+- Commit agrupado `7bc5dfb` (10 ficheiros), PR #1 actualizado, sem fusão.
+
+Critério de aceitação da Fase 3 cumprido: pesquisar um repositório, ver
+ficheiros/metadados e seleccionar um ficheiro sem começar a descarregar.
+
+### Não testado / riscos que permanecem
+
+- Consulta a partir de um Colab real: `NOT_TESTED` (Fase 11).
+- Licença mostrada é a declarada; sem validação jurídica (plano, §5.2).
+- Licença do próprio projecto: continua por decidir pelo utilizador.
+
+**Próximo passo:** Fase 4 (pré-verificação e download controlado)
+apenas com instrução do utilizador.
