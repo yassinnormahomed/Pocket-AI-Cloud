@@ -603,3 +603,42 @@ um runtime Colab real por validar (Fase 11).
 
 **Próximo passo:** Fase 10 (notebook final e documentação) apenas com
 instrução do utilizador.
+
+---
+
+## Fase 10 — Notebook final e documentação
+
+**Estado:** `IMPLEMENTED` — notebook revisto de ponta a ponta; a
+execução completa num Colab real é a Fase 11.
+**Data:** 23 de Dezembro de 2026
+
+### Implementado
+
+- Notebook final com as 12 secções do plano: boas-vindas/limitações,
+  preparar, configuração, diagnóstico, escolher modelo, compatibilidade,
+  download, motor, chat, benchmark, exportar, guardar estado/recuperar
+  e encerrar (liberta o modelo; apagar o ficheiro só com confirmação).
+- README final: estado honesto (Fase 10 de 11, Colab por validar),
+  Open in Colab para o branch de trabalho até à fusão, ligações para
+  todos os documentos. `CHANGELOG.md` criado.
+
+### Revisão (evidência)
+
+- **Erro encontrado e corrigido na revisão:** as secções 10 e 11 usavam
+  a variável `repo_modelo`, que não existe (a secção 4 define
+  `REPOSITORIO`); teriam falhado no Colab. Corrigido nas duas células.
+- Verificação automática: 25 células, código compila, sem outputs,
+  variáveis partilhadas entre secções todas definidas, ligações
+  internas do README todas existentes.
+- `python3 -m unittest discover -s tests/unit -v` → **70 testes, OK**.
+- Commit agrupado `b876a30` (3 ficheiros), PR #1 actualizado, sem fusão.
+
+### Não testado / riscos que permanecem
+
+- Execução completa no Colab (CPU/GPU), widgets e móvel: `NOT_TESTED`.
+- Licença do próprio projecto: continua por decidir pelo utilizador.
+- Fusão do PR #1 e troca do Open in Colab para `main`: decisão do
+  utilizador, idealmente após a Fase 11.
+
+**Próximo passo:** Fase 11 (validação real no Colab) com uma sessão do
+utilizador, apenas com instrução dele.
