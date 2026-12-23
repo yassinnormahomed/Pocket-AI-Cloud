@@ -101,7 +101,7 @@ para revisão, sem fusão automática (plano, §2.3):
 | 1 | Estrutura do projecto | `VALIDATED` |
 | 2 | Diagnóstico do runtime | `VALIDATED` |
 | 3 | Catálogo e selecção de modelos do Hugging Face | `VALIDATED` |
-| 4 | Pré-verificação de recursos e download controlado | `PENDING` |
+| 4 | Pré-verificação de recursos e download controlado | `VALIDATED` |
 | 5 | Backend de inferência GGUF | `PENDING` |
 | 6 | Chat integrado no notebook | `PENDING` |
 | 7 | Benchmark e medição de desempenho | `PENDING` |
@@ -313,3 +313,58 @@ ficheiros/metadados e seleccionar um ficheiro sem começar a descarregar.
 
 **Próximo passo:** Fase 4 (pré-verificação e download controlado)
 apenas com instrução do utilizador.
+
+---
+
+## Fase 4 — Pré-verificação de recursos e download controlado
+
+**Estado:** `VALIDATED`
+**Data:** 23 de Dezembro de 2026
+
+### Implementado
+
+- `models/preflight.py` — estimativa conservadora (pesos + 10% +
+  overhead de contexto, mínimo 256 MiB) cruzada com RAM/VRAM/disco do
+  diagnóstico da Fase 2. Estados `LIKELY_FITS` / `UNCERTAIN` /
+  `NOT_RECOMMENDED` com razões legíveis; informação em falta dá
+  `UNCERTAIN`, nunca `LIKELY_FITS`; offload para VRAM é `UNCERTAIN`
+  até o backend o provar. Aviso explícito de que tamanho do ficheiro
+  não é a memória total da inferência (plano, §6.1/§6.2).
+- `models/files.py` — download de um único ficheiro (decisão D6):
+  exige `confirm=True`, valida o nome (sem traversal), verifica espaço
+  em disco, streaming para `.part` com retoma `Range`, progresso por
+  callback, verificação de tamanho e SHA-256 publicado, renomeação
+  atómica. Interrupção guarda o parcial; SHA divergente descarta.
+  Sem shell, sem tokens impressos (plano, §6.3/§6.4).
+- Notebook: secções 5 (pré-verificação) e 6 (download com caixa de
+  confirmação desligada por defeito; destino `modelos/` no disco
+  temporário, com aviso de que pode desaparecer no fim da sessão).
+
+### Evidência
+
+- `python3 -m unittest discover -s tests/unit -v` → **43 testes, OK**
+  (15 novos): três estados de pré-verificação e casos-limite;
+  confirmação obrigatória, download completo verificado, retoma com
+  `Range: bytes=400-`, interrupção guarda `.part`, tamanho divergente,
+  SHA divergente descarta, HTTP 404, rejeição de `../`.
+- **Download real pequeno:** `tinyllamas/stories260K.gguf` de
+  `ggml-org/models` (1 185 376 bytes) descarregado para `/tmp`,
+  tamanho e SHA-256 verificados, magic bytes `GGUF` confirmados.
+  A pré-verificação local deu `UNCERTAIN` porque a RAM disponível
+  detectada neste ambiente é baixa — comportamento honesto, registado.
+- Notebook válido: 13 células, código compila, sem outputs.
+- Commit agrupado `775f40e` (9 ficheiros), PR #1 actualizado, sem fusão.
+
+Critério de aceitação da Fase 4 cumprido: download explícito, selectivo,
+validado, com mensagens úteis quando os recursos não chegam.
+
+### Não testado / riscos que permanecem
+
+- Download dentro de um Colab real e retoma após morte do runtime:
+  `NOT_TESTED` (Fase 11).
+- Estimativa de memória é aproximada por desenho; a prova real é o
+  carregamento na Fase 5.
+- Licença do próprio projecto: continua por decidir pelo utilizador.
+
+**Próximo passo:** Fase 5 (backend de inferência GGUF) apenas com
+instrução do utilizador.
