@@ -72,3 +72,19 @@ limitações, data e fase.
 - **Limitações:** repositórios privados/gated ficam fora do âmbito;
   limites de pedidos da API pública aplicam-se (HTTP 429 tratado).
 - **Data/fase:** 2026-12-23, Fase 3.
+
+## D6 — Download com biblioteca padrão, retoma Range e SHA-256
+
+- **Problema:** descarregar só o ficheiro escolhido, com confirmação,
+  retoma e verificação de integridade, sem dependências pesadas (§6.3).
+- **Decisão:** `urllib` em streaming para ficheiro `.part`, retoma com
+  cabeçalho `Range` (HTTP 206), verificação de tamanho e SHA-256
+  publicado, renomeação atómica no fim. `huggingface_hub` continua por
+  instalar; só entra se uma necessidade real o justificar.
+- **Alternativas:** `huggingface_hub.hf_hub_download` com cache própria.
+- **Razão:** controlo total do destino (disco temporário), zero
+  dependências, comportamento testável com mocks e provado num download
+  real pequeno.
+- **Limitações:** sem downloads paralelos por chunks; retoma depende de
+  o servidor honrar `Range` (se responder 200, recomeça do zero).
+- **Data/fase:** 2026-12-23, Fase 4.

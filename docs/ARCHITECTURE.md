@@ -20,7 +20,7 @@ O Colab fornece a máquina temporária e a interface do notebook. O projecto
 fornece o código, a organização e a experiência dentro do notebook. Não há
 servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
 
-## Estrutura actual (Fase 3)
+## Estrutura actual (Fase 4)
 
 ```text
 /
@@ -43,12 +43,15 @@ servidor externo, túnel nem endpoint público (plano, §1.2/§1.3).
 │       └── models/               # Fase 3: catálogo Hugging Face, sem download
 │           ├── __init__.py
 │           ├── huggingface.py    # API REST oficial, erros accionáveis
-│           └── metadata.py       # metadados normalizados, sem inventar
+│           ├── metadata.py       # metadados normalizados, sem inventar
+│           ├── preflight.py      # Fase 4: estimativa conservadora
+│           └── files.py          # Fase 4: download confirmado/retoma/SHA
 ├── tests/
 │   └── unit/
 │       ├── test_config.py
 │       ├── test_diagnostics.py
-│       └── test_models.py
+│       ├── test_models.py
+│       └── test_preflight_download.py
 └── docs/
     ├── ARCHITECTURE.md
     ├── DECISIONS.md

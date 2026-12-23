@@ -7,6 +7,8 @@ Testes locais nunca substituem o teste real no Colab (plano, §13.1).
 
 | Teste | Comando | Estado |
 |---|---|---|
+| Unitários de pré-verificação/download (mocks: estados, confirmação, retoma Range, interrupção, tamanho/SHA divergentes, traversal) | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |
+| Manual real: download de `tinyllamas/stories260K.gguf` (1,18 MB) de `ggml-org/models` | script local para /tmp | ver IMPLEMENTATION_STATUS |
 | Unitários de catálogo HF (mocks: id inválido, 404, privado/gated, 429, sem GGUF, sem licença, ficheiro grande, selecção) | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |
 | Manual real: consultar `Qwen/Qwen2.5-0.5B-Instruct-GGUF` na API oficial | script local, sem download | ver IMPLEMENTATION_STATUS |
 | Unitários de diagnóstico (mocks: sem GPU, com GPU, falha de nvidia-smi, RAM parcial, disco baixo) | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |
