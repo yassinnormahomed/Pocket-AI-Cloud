@@ -103,7 +103,7 @@ para revisão, sem fusão automática (plano, §2.3):
 | 3 | Catálogo e selecção de modelos do Hugging Face | `VALIDATED` |
 | 4 | Pré-verificação de recursos e download controlado | `VALIDATED` |
 | 5 | Backend de inferência GGUF | `IMPLEMENTED` |
-| 6 | Chat integrado no notebook | `PENDING` |
+| 6 | Chat integrado no notebook | `IMPLEMENTED` |
 | 7 | Benchmark e medição de desempenho | `PENDING` |
 | 8 | Histórico, configurações e persistência opcional | `PENDING` |
 | 9 | Robustez, segurança e recuperação | `PENDING` |
@@ -424,3 +424,48 @@ Pacote `src/pocket_ai_cloud/backends/` (decisão D7):
 
 **Próximo passo:** Fase 6 (chat no notebook) apenas com instrução do
 utilizador.
+
+---
+
+## Fase 6 — Chat integrado no notebook
+
+**Estado:** `IMPLEMENTED` — motor e conversa provados localmente em CPU;
+widgets e uso móvel num Colab real por validar (Fase 11), por isso não
+está `VALIDATED`.
+**Data:** 23 de Dezembro de 2026
+
+### Implementado
+
+- `chat/conversation.py` — histórico em memória, mensagem de sistema
+  apenas explícita (nada silencioso), limpar sem descarregar o modelo.
+- `chat/engine.py` — valida mensagem vazia e modelo carregado, envia o
+  histórico completo ao backend, em falha faz rollback da pergunta,
+  regista tokens/tempo do turno e linha de estado.
+- `ui/colab.py` — widgets Jupyter numa só coluna (estado, saída, caixa
+  de texto, Enviar/Limpar) pensados para toque em ecrã estreito, mais
+  modo simples com `input()` (`limpar`/`sair`) quando widgets não estão
+  disponíveis (plano, §8.1/§8.2).
+- Notebook: secção 8 "Conversar" escolhe widgets ou fallback.
+
+### Evidência
+
+- `python3 -m unittest discover -s tests/unit -v` → **56 testes, OK**
+  (7 novos): sem sistema silencioso, histórico completo enviado, vazio,
+  sem modelo, rollback em falha, limpar mantém modelo, loop fallback.
+- **Conversa real local (CPU, não é Colab):** download verificado do
+  `qwen2.5-0.5b-instruct-q4_k_m.gguf` (469 MiB, ~124 s nesta rede),
+  carga `READY/cpu`, dois turnos em português com histórico — "Olá!
+  Quem és tu?" (67 tokens, 4,0 s) e "E qual é a capital de
+  Moçambique?" → "A capital de Moçambique é Maputo." (80 tokens, 3,4 s).
+  Nota honesta: modelo de 0,5B alucina detalhes a seguir à resposta
+  certa; qualidade é do modelo, não do canal.
+- Notebook válido: 17 células, código compila, sem outputs.
+- Commit agrupado `0cf7fcc` (10 ficheiros), PR #1 actualizado, sem fusão.
+
+### Não testado / riscos que permanecem
+
+- Widgets e compatibilidade móvel num Colab real: `NOT_TESTED`.
+- Exportação da conversa chega na Fase 8; benchmark na Fase 7.
+- Licença do próprio projecto: continua por decidir pelo utilizador.
+
+**Próximo passo:** Fase 7 (benchmark) apenas com instrução do utilizador.
