@@ -98,7 +98,7 @@ para revisão, sem fusão automática (plano, §2.3):
 | Fase | Descrição | Estado |
 |---|---|---|
 | 0 | Inspecção do repositório e preparação | `VALIDATED` |
-| 1 | Estrutura do projecto | `PENDING` |
+| 1 | Estrutura do projecto | `VALIDATED` |
 | 2 | Diagnóstico do runtime | `PENDING` |
 | 3 | Catálogo e selecção de modelos do Hugging Face | `PENDING` |
 | 4 | Pré-verificação de recursos e download controlado | `PENDING` |
@@ -140,3 +140,61 @@ branch de trabalho seguro e plano adaptado sem perda de alterações
 existentes (não havia nenhuma).
 
 **Próximo passo:** Fase 1 apenas com instrução do utilizador.
+
+---
+
+## Fase 1 — Estrutura do projecto
+
+**Estado:** `VALIDATED`
+**Data:** 23 de Dezembro de 2026
+
+### Implementado
+
+Estrutura mínima real, sem pastas ou módulos vazios (plano, §3.2). Módulos
+futuros nascem na fase da sua responsabilidade.
+
+- `pyproject.toml` — pacote `pocket-ai-cloud` 0.1.0, layout `src/`,
+  zero dependências nesta fase (decisão D2 em `docs/DECISIONS.md`).
+- `.gitignore` — Python, checkpoints, pesos `*.gguf`, caches, exportações
+  e segredos fora do repositório.
+- `src/pocket_ai_cloud/__init__.py` — versão do pacote.
+- `src/pocket_ai_cloud/config.py` — `PocketAIConfig` com valores seguros
+  por defeito e validação de intervalos; sem segredos.
+- `notebooks/pocket_ai_cloud.ipynb` — boas-vindas com limitações honestas,
+  célula de bootstrap (clone público ou actualização `pull --ff-only`,
+  `src/` no caminho de importação, versão/branch/commit apresentados,
+  erro accionável) e célula de verificação da configuração. Sem outputs
+  guardados.
+- `README.md` — estado experimental, link "Open in Colab" para o branch
+  de trabalho (passa a `main` após fusão), limitações e documentos.
+- `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (D1–D3), `docs/TEST_PLAN.md`.
+- `tests/unit/test_config.py` — 4 testes com `unittest` (decisão D3).
+
+### Evidência
+
+- `python3 -m unittest discover -s tests/unit -v` → 4 testes, `OK`.
+- Notebook validado: JSON `nbformat` 4, 5 células, 2 de código compilam,
+  sem outputs nem `execution_count`.
+- Pesquisa de segredos no repositório: nada encontrado.
+- Commit agrupado `8a34fb0` no branch `feat/pocket-ai-cloud-mvp`
+  (10 ficheiros), Pull Request #1 actualizado, sem fusão.
+- **Prova de bootstrap a partir do GitHub:** em pasta temporária limpa,
+  execução das células do notebook clonou o branch público e importou o
+  pacote — saída: `Pocket AI Cloud 0.1.0 | branch: feat/pocket-ai-cloud-mvp
+  | commit: 8a34fb0`, seguida da configuração por defeito. Isto simula o
+  arranque no Colab, mas **não** é um teste num Colab real.
+
+Critério de aceitação da Fase 1 cumprido: o notebook importa o pacote a
+partir do repositório, a estrutura está documentada e os módulos têm
+responsabilidades distintas.
+
+### Não testado / riscos que permanecem
+
+- Abertura e execução num Google Colab real: `NOT_TESTED` (Fase 11).
+- Compatibilidade móvel: `NOT_TESTED`.
+- Licença do projecto: continua por decidir pelo utilizador; o README
+  declara direitos reservados até lá.
+- Link "Open in Colab" aponta para o branch de trabalho até à fusão do PR.
+
+**Próximo passo:** Fase 2 (diagnóstico do runtime) apenas com instrução
+do utilizador.
