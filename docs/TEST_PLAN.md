@@ -7,6 +7,8 @@ Testes locais nunca substituem o teste real no Colab (plano, §13.1).
 
 | Teste | Comando | Estado |
 |---|---|---|
+| Unitários de benchmark (mocks: PASS/FAIL, tokens/s, exportações JSON/CSV/Markdown) | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |
+| Manual local CPU: benchmark curto/médio Qwen 0.5B Q4_K_M | venv local | ver IMPLEMENTATION_STATUS |
 | Unitários de chat (mocks: histórico, vazio, sem modelo, rollback em falha, limpar, fallback input) | `python3 -m unittest discover -s tests/unit -v` | ver IMPLEMENTATION_STATUS |
 | Manual local CPU: conversa de 2 turnos com Qwen2.5-0.5B-Instruct Q4_K_M | venv local | ver IMPLEMENTATION_STATUS |
 | Widgets/móvel num Colab real | Fase 11 | `NOT_TESTED` |
