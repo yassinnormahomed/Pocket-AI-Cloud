@@ -49,3 +49,22 @@ sem servidor nem contornar limites.
 
 Continuam `NOT_TESTED`: runtime com GPU (variante CUDA preparada, não
 declarada funcional), compatibilidade móvel e montagem do Google Drive.
+
+## Modelo maior: Qwen2.5-3B-Instruct Q4_K_M (mesma sessão, CPU)
+
+Teste adicional do utilizador a 23 de Dezembro de 2026, trocando apenas
+`REPOSITORIO`/`FICHEIRO` na secção 4 (ficheiro de 1,96 GiB, licença
+"other" da Qwen):
+
+- Chat em português correcto e directo ("A capital de Moçambique é
+  Maputo."), sem os desvios de língua do 0,5B.
+- Pergunta de desempenho (contas + instruções): acertou duas vezes o
+  cálculo completo — 595 MT, desconto 89,25 MT, a pagar 505,75 MT,
+  troco **494,25 MT** — em exactamente 4 frases terminadas com FIM.
+- Benchmarks PASS/PASS no mesmo Xeon de 2 vCPUs: curto 21,3 s
+  (0,5B: 14,0 s), médio 63,5 s (0,5B: 30,2 s). Ou seja, cerca de
+  1,5–2,1× mais lento que o 0,5B neste runtime, com qualidade
+  claramente superior.
+- As contagens de tokens continuam ausentes nesta exportação porque a
+  sessão tinha clonado o código antes da correcção da redacção;
+  sessões novas já as incluem.
