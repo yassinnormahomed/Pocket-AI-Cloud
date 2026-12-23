@@ -1,0 +1,134 @@
+# Pocket AI Cloud — Estado da Implementação
+
+Documento vivo de progresso, conforme a secção 16 do
+`Pocket_AI_Cloud_Plano_Implementacao_Muse.md`. Actualizado após cada fase com:
+o que foi implementado, ficheiros alterados, comandos executados, resultados
+reais, o que não foi possível testar, riscos que permanecem e próximo passo.
+
+Estados usados: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IMPLEMENTED`,
+`VALIDATED`, `NOT_APPLICABLE`.
+
+---
+
+## Fase 0 — Inspecção do repositório e preparação
+
+**Estado:** `IN_PROGRESS`
+**Data da inspecção:** 23 de Dezembro de 2026
+
+### Estado real encontrado
+
+- **Repositório:** `yassinnormahomed/Pocket-AI-Cloud`
+  (https://github.com/yassinnormahomed/Pocket-AI-Cloud), público,
+  descrição "Pocket AI Cloud", criado em 2026-12-23.
+  Tornado público por decisão do utilizador no mesmo dia, o que resolve o
+  bootstrap do notebook e o link "Open in Colab" sem token (plano, §3.3/§12.3).
+- **Origin confirmado:** `https://github.com/yassinnormahomed/Pocket-AI-Cloud.git`
+- **Branch por defeito:** `main`. Antes desta fase era o único branch.
+- **Working tree:** limpo, sincronizado com `origin/main`, sem alterações
+  não relacionadas para preservar.
+- **Commits existentes (2):**
+  - `81cc5a3` — docs: add Pocket AI Cloud free-first proposal
+  - `beff682` — docs: add Pocket AI Cloud implementation plan
+- **Estrutura existente (apenas os dois documentos de referência):**
+
+  ```text
+  /
+  ├── Pocket_AI_Cloud_Proposta_Free_First.md        (22 532 bytes)
+  └── Pocket_AI_Cloud_Plano_Implementacao_Muse.md   (51 799 bytes)
+  ```
+
+- **Ausentes:** `README.md`, `.gitignore`, licença, `pyproject.toml` /
+  `requirements.txt`, notebooks, código Python, testes e workflows
+  (`.github/workflows/`). Linguagens detectadas pelo GitHub: nenhuma.
+- **Pull Requests abertos antes desta fase:** nenhum.
+- **Ambiente local de desenvolvimento:** Python 3.12.3, Git 2.43.0.
+  Este ambiente não é o Colab; resultados locais nunca serão apresentados
+  como validação no Colab (plano, §1.4/§13).
+
+### Componentes existentes reutilizáveis
+
+Nenhum código existe ainda. Os dois documentos de referência são a única
+base e foram lidos integralmente antes de qualquer alteração. Não há
+arquitectura parcial nem convenções próprias do repositório para seguir;
+adoptam-se as convenções do plano (estrutura §3, commits §16, estados §16).
+
+### Riscos e bloqueios detectados
+
+1. **Licença do projecto por decidir.** O repositório é público e não tem
+   licença. Não foi inventada nenhuma; a decisão é do utilizador e deve
+   ficar registada antes de o README convidar reutilização.
+2. **Validação real no Colab depende de uma sessão do utilizador.**
+   GPU, RAM e duração não são garantidas; a Fase 11 pode ficar
+   `IMPLEMENTED — COLAB VALIDATION PENDING` se o teste real não for
+   possível durante a implementação (plano, §13.4).
+3. **Viabilidade do backend GGUF por provar.** A escolha entre
+   `llama-cpp-python`, binário/CLI do llama.cpp ou outra integração exige
+   prova no runtime Colab real, CPU primeiro e GPU só se detectada e
+   confirmada em uso (plano, §7.2/§7.5). Instalação CUDA não é assumida.
+4. **Sem CI nem testes ainda.** Os testes automatizados nascem com o
+   código (Fase 1 em diante); nenhum workflow foi criado nesta fase.
+5. **Compatibilidade móvel por testar** em dispositivo real (plano, §8.2);
+   não será declarada sem esse teste.
+
+Nenhum bloqueio impede o arranque da Fase 1.
+
+### Plano de implementação adaptado
+
+Sem código prévio para preservar, segue-se o plano integralmente, na ordem
+das fases, com commits pequenos no branch de trabalho e um Pull Request
+para revisão, sem fusão automática (plano, §2.3):
+
+- **Branch de trabalho:** `feat/pocket-ai-cloud-mvp` (a partir de `main`).
+- **Fase 1** cria a estrutura mínima real (pacote `src/pocket_ai_cloud/`,
+  notebook, `pyproject.toml`, `.gitignore`, README inicial) sem pastas ou
+  módulos vazios; módulos só nascem com responsabilidade real (plano, §3.2).
+- **Fases 2–9** implementam diagnóstico, catálogo Hugging Face,
+  pré-verificação/download, backend GGUF, chat no notebook, benchmark,
+  exportação e robustez, cada uma com os testes indicados no plano.
+- **Fase 10** fecha o notebook e o README com link "Open in Colab"
+  construído a partir do URL real deste repositório público.
+- **Fase 11** produz `docs/COLAB_ACCEPTANCE_TEST.md` e a evidência de
+  validação com estados verdadeiros (`PASS`/`FAIL`/`NOT_TESTED`/`BLOCKED`).
+- Proibições do MVP mantêm-se em todas as fases (plano, §1.3): sem
+  servidor Web externo, túneis, SSH, keep-alive, rotação de contas,
+  API pública nem serviços pagos.
+
+### Fases e estado
+
+| Fase | Descrição | Estado |
+|---|---|---|
+| 0 | Inspecção do repositório e preparação | `IN_PROGRESS` |
+| 1 | Estrutura do projecto | `PENDING` |
+| 2 | Diagnóstico do runtime | `PENDING` |
+| 3 | Catálogo e selecção de modelos do Hugging Face | `PENDING` |
+| 4 | Pré-verificação de recursos e download controlado | `PENDING` |
+| 5 | Backend de inferência GGUF | `PENDING` |
+| 6 | Chat integrado no notebook | `PENDING` |
+| 7 | Benchmark e medição de desempenho | `PENDING` |
+| 8 | Histórico, configurações e persistência opcional | `PENDING` |
+| 9 | Robustez, segurança e recuperação | `PENDING` |
+| 10 | Notebook final e experiência de utilização | `PENDING` |
+| 11 | Testes finais e validação no Colab | `PENDING` |
+
+### Evidência desta fase
+
+Comandos executados na inspecção (23 de Dezembro de 2026):
+
+- `git clone https://github.com/yassinnormahomed/Pocket-AI-Cloud.git`
+- `git remote -v`, `git branch -a`, `git status`, `git log --oneline`
+- `git ls-files` e verificação de existência de `README.md`, `.gitignore`,
+  `LICENSE`, `pyproject.toml`, `requirements.txt`, `.github/workflows/`
+- Leitura via API do GitHub: metadados do repositório, branches,
+  linguagens, Pull Requests abertos e conteúdo da raiz.
+
+Resultados: os registados acima. Nada foi apagado nem substituído; os dois
+documentos de referência permanecem intactos na raiz.
+
+**Ficheiros alterados nesta fase:** `docs/IMPLEMENTATION_STATUS.md` (novo).
+
+**Não testado:** tudo o que depende de código ainda inexistente e do
+runtime Colab real.
+
+**Próximo passo:** enviar o branch, abrir o Pull Request de revisão e,
+com a confirmação no GitHub, fechar a Fase 0 como `VALIDATED`. A Fase 1 só
+começa com instrução do utilizador.
