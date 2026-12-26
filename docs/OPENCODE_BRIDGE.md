@@ -120,3 +120,38 @@ do Colab), para configurar o OpenCode uma única vez. Foi desactivado por
 escolha do Yassin, que prefere pôr os dados manualmente a cada sessão.
 Pode voltar se ele pedir; até lá, o fluxo é o manual acima e não há
 segredos do Colab para manter.
+
+## Kaggle (2× T4) com ponte externa
+
+O notebook `notebooks/pocket_coder_kaggle.ipynb` adapta o
+`pocket_coder_kaggle_opencode.ipynb` (OpenCode dentro do Kaggle, que
+continua a funcionar) e acrescenta a ponte externa para o OpenCode do
+Windows, no mesmo modo manual do Colab: chave gerada por sessão, túnel
+Cloudflare por defeito (ngrok opcional), configuração impressa para
+colar. Requisitos no Kaggle: conta com telefone verificado,
+**Accelerator → GPU T4 x2** e **Internet → On**; importar o notebook e
+*Run All* — a secção 10 imprime URL, chave e configuração.
+
+Diferenças face ao Colab: o motor é o `llama-server` compilado no
+notebook (só interno, chave interna que nunca sai) e a ponte é um proxy
+Python à frente dele. Com 2× T4 (32 GB VRAM) e o Qwen3.8-27B abliterated
+UD-Q4_K_XL (17,4 GB), o contexto alvo é **64k** com KV cache q8_0 e
+split por camadas entre as GPU, com fallback 32k → 16k; a configuração
+impressa reflecte o contexto real. Mantém-se só este modelo (sem o menu
+de 4 do Colab) para não complicar quantizações/contexto — é o uncensored
+com raciocínio escolhido.
+
+O proxy corrige três problemas vistos no OpenCode: (a) tool calls do
+Qwen em vários formatos (`<tool_call>` JSON, XML
+`<function=...><parameter=...>`, JSON solto/bloco, `[TOOL_CALLS]`) são
+convertidas para `tool_calls` OpenAI; (b) o raciocínio (`<think>` ou
+`reasoning_content`) vai separado, nunca misturado no `content`, e pode
+desligar-se com `RACIOCINIO_PONTE = "none"`; (c) pedido acima do
+contexto devolve erro OpenAI-compatible claro, com números
+(`context_length_exceeded`), em vez de silêncio.
+
+**NOT_TESTED:** Kaggle real com 2× T4, túnel a partir do Kaggle e
+contexto de 64k real. Testado localmente com um llama-server falso:
+autenticação 401/200, os formatos de tool call acima, raciocínio
+separado, streaming SSE com marcadores partidos entre chunks, erro de
+contexto e configuração com o contexto real.
