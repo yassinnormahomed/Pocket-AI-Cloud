@@ -134,7 +134,17 @@ colar. Requisitos no Kaggle: conta com telefone verificado,
 
 Diferenças face ao Colab: o motor é o `llama-server` compilado no
 notebook (só interno, chave interna que nunca sai) e a ponte é um proxy
-Python à frente dele. Com 2× T4 (32 GB VRAM) e o Qwen3.8-27B abliterated
+Python à frente dele.
+
+A compilação usa `-DGGML_CUDA_NO_VMM=ON`, obrigatório no Kaggle: com
+CUDA 13 o `FindCUDAToolkit` não cria o alvo `CUDA::cuda_driver` (não
+encontra o stub `libcuda.so`) e o CMake falha a gerar com
+`Target "ggml-cuda" links to: CUDA::cuda_driver but the target was not
+found` (visto em execução real a 2026-12-27, llama.cpp b13723). Sem VMM
+o ggml não liga à biblioteca do driver e usa a pool de memória
+clássica; é a mesma opção dos builds pré-compilados para Kaggle T4. A
+célula de compilação apaga também a pasta `build` de tentativas
+anteriores, para a cache do CMake não repetir o erro. Com 2× T4 (32 GB VRAM) e o Qwen3.8-27B abliterated
 UD-Q4_K_XL (17,4 GB), o contexto alvo é **64k** com KV cache q8_0 e
 split por camadas entre as GPU, com fallback 32k → 16k; a configuração
 impressa reflecte o contexto real. Mantém-se só este modelo (sem o menu
