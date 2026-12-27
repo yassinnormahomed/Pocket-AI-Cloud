@@ -123,15 +123,15 @@ segredos do Colab para manter.
 
 ## Kaggle (2× T4) com ponte externa
 
-O notebook `notebooks/pocket_coder_kaggle.ipynb` adapta o
-`pocket_coder_kaggle_opencode.ipynb` (OpenCode dentro do Kaggle, que
-continua a funcionar) e acrescenta a ponte externa para o OpenCode do
+O notebook `notebooks/pocket_coder_kaggle.ipynb` é só a ponte externa
+para o OpenCode do
 Windows, no mesmo modo manual do Colab: chave gerada por sessão,
 **túnel ngrok por defeito** (Cloudflare opcional), configuração
 impressa para colar. Requisitos no Kaggle: conta com telefone
 verificado, **Accelerator → GPU T4 x2** e **Internet → On**; importar
-o notebook, executar as secções 1–4 e depois a 10 (as 5–8, OpenCode
-interno, são opcionais) — a secção 10 pede o authtoken ngrok via
+o notebook e **Run All** — são só 4 secções (1 preparar, 2 modelo,
+3 ponte, 4 desligar), sem OpenCode interno. A secção 3 pede o
+authtoken ngrok via
 `getpass` (gratuito, ngrok.com → Dashboard → Your Authtoken; nunca
 guardado) e imprime URL, chave e configuração.
 
@@ -152,7 +152,7 @@ por silêncio — protege também com Cloudflare. Ficheiro entregue:
 Diferenças face ao Colab: o motor é o `llama-server` (só interno,
 chave interna que nunca sai) e a ponte é um proxy Python à frente dele.
 
-A secção 2 tenta primeiro o **binário oficial pré-compilado** das
+A secção 1 tenta primeiro o **binário oficial pré-compilado** das
 releases do llama.cpp (b13723, Ubuntu x64 CUDA 13.5:
 `llama-b13723-bin-ubuntu-cuda-13.5-x64.tar.gz`, 227,6 MB, mais
 `cudart-llama-b13723-bin-ubuntu-cuda-13.5-x64.tar.gz`, 444,1 MB com as
