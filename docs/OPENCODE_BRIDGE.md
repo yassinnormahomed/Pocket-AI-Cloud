@@ -126,11 +126,28 @@ segredos do Colab para manter.
 O notebook `notebooks/pocket_coder_kaggle.ipynb` adapta o
 `pocket_coder_kaggle_opencode.ipynb` (OpenCode dentro do Kaggle, que
 continua a funcionar) e acrescenta a ponte externa para o OpenCode do
-Windows, no mesmo modo manual do Colab: chave gerada por sessão, túnel
-Cloudflare por defeito (ngrok opcional), configuração impressa para
-colar. Requisitos no Kaggle: conta com telefone verificado,
-**Accelerator → GPU T4 x2** e **Internet → On**; importar o notebook e
-*Run All* — a secção 10 imprime URL, chave e configuração.
+Windows, no mesmo modo manual do Colab: chave gerada por sessão,
+**túnel ngrok por defeito** (Cloudflare opcional), configuração
+impressa para colar. Requisitos no Kaggle: conta com telefone
+verificado, **Accelerator → GPU T4 x2** e **Internet → On**; importar
+o notebook, executar as secções 1–4 e depois a 10 (as 5–8, OpenCode
+interno, são opcionais) — a secção 10 pede o authtoken ngrok via
+`getpass` (gratuito, ngrok.com → Dashboard → Your Authtoken; nunca
+guardado) e imprime URL, chave e configuração.
+
+**v2 anti-timeout (HTTP 524):** em execução real (2026-12-27) o
+OpenCode no Windows recebeu HTTP 524 do Cloudflare no primeiro pedido:
+o Quick Tunnel corta ~100 s sem tokens a fluir enquanto o modelo
+(Q4, contexto 64k) processa o pedido pesado de arranque do OpenCode
+(~7 750 tokens). A v2 resolve sem baixar o raciocínio, que fica em
+nível **alto (`xhigh`) por defeito**: (1) ngrok como defeito, com
+streaming real e sem o corte de ~100 s; (2) a ponte envia headers +
+primeiro chunk SSE imediatamente, antes de chamar o modelo; (3)
+heartbeat SSE (comentário `: heartbeat`, ignorado pelos clientes) de
+10 em 10 s enquanto o modelo processa/pensa, para nenhum túnel cortar
+por silêncio — protege também com Cloudflare. Ficheiro entregue:
+`pocket_coder_kaggle_ponte_v2.ipynb`; no repo, o mesmo conteúdo em
+`notebooks/pocket_coder_kaggle.ipynb`.
 
 Diferenças face ao Colab: o motor é o `llama-server` (só interno,
 chave interna que nunca sai) e a ponte é um proxy Python à frente dele.
@@ -171,8 +188,11 @@ desligar-se com `RACIOCINIO_PONTE = "none"`; (c) pedido acima do
 contexto devolve erro OpenAI-compatible claro, com números
 (`context_length_exceeded`), em vez de silêncio.
 
-**NOT_TESTED:** Kaggle real com 2× T4, túnel a partir do Kaggle e
-contexto de 64k real. Testado localmente com um llama-server falso:
-autenticação 401/200, os formatos de tool call acima, raciocínio
-separado, streaming SSE com marcadores partidos entre chunks, erro de
-contexto e configuração com o contexto real.
+**NOT_TESTED:** Kaggle real com 2× T4, túnel ngrok a partir do Kaggle,
+OpenCode real e contexto de 64k real. Testado localmente com um
+llama-server falso: autenticação 401/200, os formatos de tool call
+acima, raciocínio separado, streaming SSE com marcadores partidos
+entre chunks, erro de contexto, configuração com o contexto real, e
+na v2 com upstream lento (2,5 s antes de responder): primeiro chunk a
+0,03 s e heartbeats periódicos durante a espera, com
+`reasoning_effort=xhigh` confirmado no pedido ao modelo.
