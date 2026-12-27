@@ -132,9 +132,20 @@ colar. Requisitos no Kaggle: conta com telefone verificado,
 **Accelerator → GPU T4 x2** e **Internet → On**; importar o notebook e
 *Run All* — a secção 10 imprime URL, chave e configuração.
 
-Diferenças face ao Colab: o motor é o `llama-server` compilado no
-notebook (só interno, chave interna que nunca sai) e a ponte é um proxy
-Python à frente dele.
+Diferenças face ao Colab: o motor é o `llama-server` (só interno,
+chave interna que nunca sai) e a ponte é um proxy Python à frente dele.
+
+A secção 2 tenta primeiro o **binário oficial pré-compilado** das
+releases do llama.cpp (b13723, Ubuntu x64 CUDA 13.5:
+`llama-b13723-bin-ubuntu-cuda-13.5-x64.tar.gz`, 227,6 MB, mais
+`cudart-llama-b13723-bin-ubuntu-cuda-13.5-x64.tar.gz`, 444,1 MB com as
+bibliotecas CUDA; SHA-256 publicados na release e verificados na
+célula). O build oficial inclui PTX `75-virtual` (T4, JIT na primeira
+utilização). A célula só aceita o binário se ele arrancar e detectar
+GPU CUDA (`llama-server --list-devices`); qualquer falha — download,
+checksum ou arranque — cai automaticamente para a compilação de
+sempre (10–25 min), com mensagem clara. `USAR_PRECOMPILADO = False`
+força compilar. Arranque real no Kaggle: **NOT_TESTED**.
 
 A compilação usa `-DGGML_CUDA_NO_VMM=ON`, obrigatório no Kaggle: com
 CUDA 13 o `FindCUDAToolkit` não cria o alvo `CUDA::cuda_driver` (não
